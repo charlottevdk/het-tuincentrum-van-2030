@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>De Infrastructurele Revolutie &amp; Het Tuincentrum van 2030</title>
 
-  <!-- Google Fonts: Permanent Marker (titels), Patrick Hand (handgeschreven accenten, ronder en dikker), Nunito (lopende tekst) -->
+  <!-- Google Fonts: Patrick Hand (handgeschreven accenten, ronder en dikker), Nunito (lopende tekst) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <!-- Bukhari Script (alleen voor het logo linksboven) via cdnfonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Bukhari Script (alle titels + logo) via cdnfonts -->
   <link href="https://fonts.cdnfonts.com/css/bukhari-script" rel="stylesheet">
 
   <style>
@@ -33,7 +33,7 @@
       --schaduw-papier: 0 10px 26px rgba(45, 36, 22, 0.12), 0 2px 6px rgba(45, 36, 22, 0.08);
       --schaduw-polaroid: 0 12px 24px rgba(45, 36, 22, 0.18), 0 3px 6px rgba(45, 36, 22, 0.10);
 
-      --font-titel: 'Permanent Marker', cursive;
+      --font-titel: 'Bukhari Script', 'Patrick Hand', cursive;
       --font-accent: 'Patrick Hand', cursive;
       --font-tekst: 'Nunito', sans-serif;
 
@@ -127,7 +127,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      font-family: 'Bukhari Script', var(--font-titel), cursive;
+      font-family: var(--font-titel);
       font-size: 1.6rem;
       line-height: 1;
       color: var(--donkergroen);
@@ -345,17 +345,17 @@
     h1, h2 {
       font-family: var(--font-titel);
       color: var(--donkergroen);
-      line-height: 1.18;
+      line-height: 1.15;
       margin: 0 0 12px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+      font-size: clamp(2.6rem, 5.8vw, 4rem);
     }
 
     h2 {
-      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      font-size: clamp(2.1rem, 4.4vw, 3rem);
     }
 
     h3 {
@@ -395,8 +395,8 @@
       align-items: center;
       gap: 6px;
       font-family: var(--font-titel);
-      font-size: 0.92rem;
-      letter-spacing: 0.5px;
+      font-size: 1.2rem;
+      letter-spacing: 0;
       padding: 7px 16px;
       border-radius: 8px;
       transform: rotate(-2.5deg);
@@ -557,8 +557,8 @@
     .matrix-axis-bottom {
       text-align: center;
       font-family: var(--font-titel);
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
+      font-size: 1.25rem;
+      letter-spacing: 0;
       color: var(--papier-wit);
       background: var(--donkergroen);
       padding: 8px 18px;
@@ -593,7 +593,7 @@
       display: block;
       font-family: var(--font-titel);
       color: var(--donkergroen);
-      font-size: 0.95rem;
+      font-size: 1.25rem;
       margin-bottom: 4px;
     }
 
@@ -648,7 +648,7 @@
 
     .matrix-cell-title {
       font-family: var(--font-titel);
-      font-size: 1.02rem;
+      font-size: 1.32rem;
       color: var(--donkergroen);
       line-height: 1.25;
       margin: 0;
@@ -907,7 +907,7 @@
 
     .takeaway-num {
       font-family: var(--font-titel);
-      font-size: 1.05rem;
+      font-size: 1.35rem;
       color: var(--bladgroen);
       margin: 0 0 6px;
       display: block;
