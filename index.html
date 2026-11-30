@@ -5,39 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>De Infrastructurele Revolutie &amp; Het Tuincentrum van 2030</title>
 
-  <!-- Google Fonts: Patrick Hand (handgeschreven accenten, ronder en dikker), Nunito (lopende tekst) -->
+  <!-- Google Fonts: Fraunces (redactionele koppen), IBM Plex Mono (data, assen & labels), Inter (lopende tekst) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <!-- Bukhari Script (alle titels + logo) via cdnfonts -->
-  <link href="https://fonts.cdnfonts.com/css/bukhari-script" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       1. KLEURENPALET, TYPOGRAFIE & BASISINSTELLINGEN
+       1. DESIGN TOKENS — BOTANISCH-EDITORIAL (RICHTING A)
        ========================================================================== */
     :root {
-      --bladgroen: #2e7d32;
-      --donkergroen: #1b5e20;
-      --terracotta: #c96f4a;
-      --mosterdgeel: #e3b505;
-      --creme: #faf5e9;
+      /* Basiskleuren */
+      --bg-paper: #F7F5F0;
+      --bg-surface: #EFECE4;
+      --bg-card: #FCFBF8;
 
-      /* Afgeleide papier- en inkttinten voor leesbaarheid en gelaagdheid */
-      --papier-wit: #fffdf7;
-      --papier-warm: #f5ecda;
-      --kraft-donker: #e9dcc2;
-      --inkt: #232b24;
-      --inkt-zacht: #465247;
-      --lijn-potlood: rgba(27, 94, 32, 0.16);
-      --schaduw-papier: 0 10px 26px rgba(45, 36, 22, 0.12), 0 2px 6px rgba(45, 36, 22, 0.08);
-      --schaduw-polaroid: 0 12px 24px rgba(45, 36, 22, 0.18), 0 3px 6px rgba(45, 36, 22, 0.10);
+      --forest: #163828;
+      --sage: #5E7F6B;
+      --ink: #1C211E;
+      --ink-muted: #4A544E;
+      --terracotta: #C45D3E;
+      --amber: #D49B2A;
+      --rule: #DDD8CC;
+      --rule-strong: #C5BFAF;
 
-      --font-titel: 'Bukhari Script', 'Patrick Hand', cursive;
-      --font-accent: 'Patrick Hand', cursive;
-      --font-tekst: 'Nunito', sans-serif;
+      /* Scenario-specifieke kleurtemperaturen */
+      --s1-accent: #163828;
+      --s1-secondary: #D49B2A;
+      --s1-tint: #F6F4EC;
 
-      --nav-hoogte: 66px;
+      --s2-accent: #2E6B4F;
+      --s2-secondary: #D49B2A;
+      --s2-tint: #EEF4EF;
+      --s2-border: #C7DBCE;
+
+      --s3-accent: #5E5A53;
+      --s3-secondary: #C45D3E;
+      --s3-tint: #ECEAE4;
+      --s3-border: #D2CEC4;
+
+      --s4-accent: #2C4454;
+      --s4-secondary: #C45D3E;
+      --s4-tint: #EEF1F3;
+      --s4-border: #CDD5DB;
+
+      /* Typografie */
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+      /* Layout & schaduwen */
+      --nav-height: 64px;
+      --max-width: 1120px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --shadow-soft: 0 10px 30px rgba(22, 56, 40, 0.05);
+      --shadow-hover: 0 14px 36px rgba(22, 56, 40, 0.10);
     }
 
     *, *::before, *::after {
@@ -52,51 +75,35 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: var(--font-tekst);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.65;
-      color: var(--inkt);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-
-      /* Crèmekleurige kraftpapier-achtergrond met subtiele vezels en spikkels (puur CSS) */
-      background-color: var(--creme);
-      background-image:
-        radial-gradient(rgba(139, 108, 66, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(27, 94, 32, 0.05) 1px, transparent 0),
-        repeating-linear-gradient(
-          115deg,
-          rgba(201, 111, 74, 0.025) 0px,
-          rgba(201, 111, 74, 0.025) 2px,
-          transparent 2px,
-          transparent 14px
-        ),
-        linear-gradient(180deg, #faf5e9 0%, #f3e9d3 50%, #faf5e9 100%);
-      background-size: 28px 28px, 43px 43px, 100% 100%, 100% 100%;
-      background-position: 0 0, 14px 19px, 0 0, 0 0;
     }
 
-    img, svg {
+    svg {
       max-width: 100%;
       display: block;
     }
 
     a {
-      color: var(--donkergroen);
-      text-decoration-thickness: 2px;
+      color: var(--forest);
       text-underline-offset: 3px;
     }
 
-    /* Focusstijl voor toegankelijkheid */
     a:focus-visible,
     button:focus-visible,
     summary:focus-visible {
-      outline: 3px solid var(--mosterdgeel);
+      outline: 2px solid var(--amber);
       outline-offset: 3px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
     }
 
     /* ==========================================================================
-       2. VASTE NAVIGATIEBALK BOVENAAN
+       2. VASTE REDACTIONELE NAVIGATIEBALK
        ========================================================================== */
     .top-nav {
       position: fixed;
@@ -104,42 +111,52 @@
       left: 0;
       right: 0;
       z-index: 1000;
-      background: rgba(250, 245, 233, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 2px dashed rgba(46, 125, 50, 0.28);
-      box-shadow: 0 4px 16px rgba(45, 36, 22, 0.09);
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
     }
 
     .nav-inner {
-      max-width: 1140px;
+      max-width: var(--max-width);
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 0 24px;
+      min-height: var(--nav-height);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: var(--nav-hoogte);
+      gap: 16px;
     }
 
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
-      font-family: var(--font-titel);
-      font-size: 1.6rem;
-      line-height: 1;
-      color: var(--donkergroen);
-      letter-spacing: 0;
-      white-space: nowrap;
+      color: var(--forest);
       flex-shrink: 0;
     }
 
-    .nav-brand-icon {
-      width: 28px;
-      height: 28px;
+    .nav-brand-mark {
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--terracotta);
+      border-left: 1px solid var(--rule-strong);
+      padding-left: 10px;
+      letter-spacing: 0.06em;
     }
 
     .nav-links {
@@ -148,802 +165,1043 @@
       padding: 0;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      justify-content: flex-end;
       gap: 4px;
     }
 
     .nav-links a {
-      display: inline-block;
-      padding: 6px 11px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--inkt);
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      transition: color 0.18s ease, background-color 0.18s ease;
       white-space: nowrap;
     }
 
     .nav-links a:hover {
-      background-color: rgba(46, 125, 50, 0.12);
-      color: var(--donkergroen);
-      transform: translateY(-1px);
+      color: var(--forest);
+      background-color: var(--bg-surface);
     }
 
     .nav-links a.active {
-      background-color: var(--bladgroen);
-      color: var(--creme);
-      box-shadow: 0 2px 8px rgba(46, 125, 50, 0.28);
+      color: var(--bg-paper);
+      background-color: var(--forest);
     }
 
-    /* Mobiele menuknop */
     .nav-toggle {
       display: none;
       align-items: center;
-      gap: 6px;
-      background: var(--papier-wit);
-      border: 2px solid var(--bladgroen);
-      color: var(--donkergroen);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-family: var(--font-tekst);
-      font-weight: 800;
-      font-size: 0.9rem;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule-strong);
+      color: var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      min-height: 40px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       cursor: pointer;
     }
 
-    .nav-toggle:hover {
-      background: var(--papier-warm);
-    }
-
-    /* Subtiele leesvoortgangsbalk onder de navigatie */
     .scroll-progress {
       position: absolute;
-      bottom: -2px;
+      bottom: -1px;
       left: 0;
-      height: 3px;
+      height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--bladgroen), var(--mosterdgeel), var(--terracotta));
+      background: linear-gradient(90deg, var(--forest) 0%, var(--amber) 65%, var(--terracotta) 100%);
       transition: width 0.08s linear;
     }
 
     /* ==========================================================================
-       3. HOOFDCONTAINER & OPGEPLAKTE PAPIERVELLEN (SCRAPBOOK-SECTIES)
+       3. ALGEMENE SECTIE-OPBOUW & REDACTIONEEL RITME
        ========================================================================== */
     main {
-      max-width: 1040px;
+      padding-top: var(--nav-height);
+    }
+
+    .editorial-section {
+      scroll-margin-top: var(--nav-height);
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.35s ease;
+    }
+
+    .editorial-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
       margin: 0 auto;
-      padding: calc(var(--nav-hoogte) + 34px) 18px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 54px;
     }
 
-    .scrap-section {
-      position: relative;
-      scroll-margin-top: calc(var(--nav-hoogte) + 24px);
-      background-color: var(--papier-wit);
-      border: 1px solid rgba(139, 108, 66, 0.22);
-      border-radius: 10px;
-      padding: 40px 42px 36px;
-      box-shadow: var(--schaduw-papier);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-      /* Subtiele papierlijnen / textuur op het opgeplakte vel */
-      background-image:
-        radial-gradient(rgba(139, 108, 66, 0.045) 1px, transparent 0);
-      background-size: 18px 18px;
+    /* Subtiele focus-puls wanneer men vanuit de matrix klikt */
+    .editorial-section.highlight-pulse .section-inner {
+      animation: editorialPulse 1.1s ease;
     }
 
-    /* Subtiele organische kanteling per vel op bredere schermen */
-    @media (min-width: 820px) {
-      .scrap-section:nth-of-type(odd) {
-        transform: rotate(-0.35deg);
-      }
-      .scrap-section:nth-of-type(even) {
-        transform: rotate(0.35deg);
-      }
-      .scrap-section:hover {
-        transform: rotate(0deg);
-      }
+    @keyframes editorialPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 155, 42, 0); }
+      35% { box-shadow: 0 0 0 6px rgba(212, 155, 42, 0.28); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 155, 42, 0); }
     }
 
-    /* Subtiele highlight-animatie wanneer men vanuit de matrix klikt */
-    .scrap-section.highlight-pulse {
-      animation: sheetPulse 1.1s ease;
-    }
-
-    @keyframes sheetPulse {
-      0% { box-shadow: var(--schaduw-papier); }
-      40% { box-shadow: 0 0 0 6px rgba(227, 181, 5, 0.55), var(--schaduw-papier); }
-      100% { box-shadow: var(--schaduw-papier); }
-    }
-
-    /* ==========================================================================
-       4. WASHI-TAPE STRIPS OP DE HOEKEN (PUUR CSS)
-       ========================================================================== */
-    .washi-tape {
-      position: absolute;
-      width: 118px;
-      height: 30px;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0.88;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-      /* Licht gekartelde tape-uiteinden via clip-path */
-      clip-path: polygon(
-        0% 4%, 4% 0%, 96% 0%, 100% 6%,
-        98% 24%, 100% 48%, 97% 72%, 100% 96%,
-        95% 100%, 4% 100%, 0% 94%, 3% 68%, 0% 44%, 2% 20%
-      );
-    }
-
-    .tape-tl { top: -13px; left: -24px; transform: rotate(-28deg); }
-    .tape-tr { top: -13px; right: -24px; transform: rotate(27deg); }
-    .tape-bl { bottom: -12px; left: -20px; transform: rotate(22deg); }
-    .tape-br { bottom: -12px; right: -20px; transform: rotate(-24deg); }
-    .tape-top-center {
-      top: -15px;
-      left: 50%;
-      width: 136px;
-      transform: translateX(-50%) rotate(-1.5deg);
-    }
-
-    /* Washi-tape patronen in het kleurenpalet */
-    .tape-groen {
-      background-color: rgba(46, 125, 50, 0.72);
-      background-image: repeating-linear-gradient(
-        45deg,
-        rgba(250, 245, 233, 0.26) 0px,
-        rgba(250, 245, 233, 0.26) 7px,
-        transparent 7px,
-        transparent 14px
-      );
-    }
-
-    .tape-terracotta {
-      background-color: rgba(201, 111, 74, 0.78);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(250, 245, 233, 0.25) 0px,
-        rgba(250, 245, 233, 0.25) 6px,
-        transparent 6px,
-        transparent 12px
-      );
-    }
-
-    .tape-mosterd {
-      background-color: rgba(227, 181, 5, 0.78);
-      background-image: radial-gradient(rgba(255, 253, 247, 0.45) 2px, transparent 2px);
-      background-size: 11px 11px;
-    }
-
-    .tape-donkergroen {
-      background-color: rgba(27, 94, 32, 0.76);
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(227, 181, 5, 0.25) 0px,
-        rgba(227, 181, 5, 0.25) 4px,
-        transparent 4px,
-        transparent 12px
-      );
-    }
-
-    /* ==========================================================================
-       5. TYPOGRAFIE, LABELS & STICKERS
-       ========================================================================== */
-    .section-kicker {
-      font-family: var(--font-accent);
-      font-size: 1.45rem;
-      font-weight: 700;
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       color: var(--terracotta);
-      margin: 0 0 4px;
-      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: currentColor;
+      flex-shrink: 0;
     }
 
     h1, h2 {
-      font-family: var(--font-titel);
-      color: var(--donkergroen);
-      line-height: 1.15;
-      margin: 0 0 12px;
-      letter-spacing: 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+      margin: 0;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 4.8vw, 3.3rem);
+      font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+      line-height: 1.07;
     }
 
     h2 {
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
+      font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+      line-height: 1.12;
     }
 
-    h3 {
-      font-family: var(--font-tekst);
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--donkergroen);
-      margin: 0 0 6px;
+    /* ==========================================================================
+       4. SECTIE 1 — MAGAZINE-COVER (TITELSECTIE)
+       ========================================================================== */
+    .section-hero {
+      padding: 46px 24px 68px;
+      background-color: var(--bg-paper);
     }
 
-    .handwritten-subtitle {
-      font-family: var(--font-accent);
-      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      font-weight: 700;
-      color: var(--bladgroen);
-      margin: 0 0 20px;
-      line-height: 1.25;
-    }
-
-    .quadrant-tag {
-      display: inline-flex;
+    .cover-topbar {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--papier-warm);
-      border: 1.5px dashed var(--bladgroen);
-      color: var(--donkergroen);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
     }
 
-    /* Stempel-stickers voor Wensscenario & Meest waarschijnlijk */
-    .sticker-badge {
-      display: inline-flex;
+    .cover-topbar-date {
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.24fr 0.86fr;
+      gap: 52px;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-accent);
-      font-size: 1.05rem;
-      letter-spacing: 0.3px;
-      padding: 7px 16px;
-      border-radius: 8px;
-      transform: rotate(-2.5deg);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-      border: 2px solid var(--papier-wit);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      color: var(--sage);
+      margin: 18px 0 26px;
+      line-height: 1.3;
+    }
+
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin: 0;
+    }
+
+    .editorial-figure {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .editorial-figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--sage);
+    }
+
+    .cover-colofon {
+      margin-top: 46px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--sage);
+      margin: 0 0 10px;
+    }
+
+    .colofon-names {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .method-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
       margin-bottom: 12px;
     }
 
-    .sticker-wens {
-      background-color: var(--mosterdgeel);
-      color: var(--donkergroen);
+    .method-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--forest);
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      padding: 4px 9px;
+      border-radius: 3px;
     }
 
-    .sticker-waarschijnlijk {
-      background-color: var(--terracotta);
-      color: var(--papier-wit);
-    }
-
-    .section-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    /* ==========================================================================
-       6. POLAROID-FRAMES MET GETEKENDE SVG-ILLUSTRATIES
-       ========================================================================== */
-    .polaroid {
-      position: relative;
-      background: #ffffff;
-      padding: 12px 12px 44px;
-      border-radius: 4px;
-      border: 1px solid rgba(139, 108, 66, 0.22);
-      box-shadow: var(--schaduw-polaroid);
-      width: 100%;
-      max-width: 290px;
-      margin: 0 auto;
-      transition: transform 0.3s ease;
-    }
-
-    .polaroid-tilt-left { transform: rotate(-2.4deg); }
-    .polaroid-tilt-right { transform: rotate(2.2deg); }
-
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.02);
-    }
-
-    /* Klein plakbandje bovenop elke polaroid */
-    .polaroid::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%) rotate(2deg);
-      width: 74px;
-      height: 22px;
-      background: rgba(227, 181, 5, 0.72);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-      opacity: 0.9;
-    }
-
-    .polaroid-photo {
-      background: var(--creme);
-      border: 1px solid rgba(46, 125, 50, 0.15);
-      border-radius: 2px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .polaroid-photo svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .polaroid-caption {
-      position: absolute;
-      bottom: 8px;
-      left: 12px;
-      right: 12px;
-      text-align: center;
-      font-family: var(--font-accent);
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: var(--inkt);
-      line-height: 1.1;
-    }
-
-    /* ==========================================================================
-       7. SECTIE 1 — TITELVEL
-       ========================================================================== */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .meta-card {
-      background: var(--papier-warm);
-      border-left: 5px solid var(--bladgroen);
-      border-radius: 0 10px 10px 0;
-      padding: 16px 20px;
-      margin: 18px 0;
-    }
-
-    .meta-group {
-      font-weight: 800;
-      color: var(--donkergroen);
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-    }
-
-    .meta-course {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--inkt-zacht);
+    .method-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--amber);
       font-weight: 600;
     }
 
-    .method-note {
-      position: relative;
-      background: #fff9e6;
-      border: 1.5px solid rgba(227, 181, 5, 0.55);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-top: 18px;
-      box-shadow: 0 4px 12px rgba(227, 181, 5, 0.12);
-    }
-
-    .method-note-label {
-      font-family: var(--font-accent);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--terracotta);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .method-note p {
+    .colofon-doc {
       margin: 0;
-      font-size: 0.97rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
     }
 
     /* ==========================================================================
-       8. SECTIE 2 — DE 2x2 SCENARIOMATRIX
+       5. SECTIE 2 — DE 2×2 SCENARIOMATRIX (SCHERP ANALYTISCH MODEL)
        ========================================================================== */
-    .matrix-wrapper {
-      margin: 26px 0 28px;
+    .section-matrix {
+      background-color: var(--bg-card);
     }
 
-    .matrix-axis-top,
-    .matrix-axis-bottom {
-      text-align: center;
-      font-family: var(--font-accent);
-      font-size: 1.08rem;
-      letter-spacing: 0.3px;
-      color: var(--papier-wit);
-      background: var(--donkergroen);
-      padding: 8px 18px;
-      border-radius: 999px;
-      width: fit-content;
-      margin: 0 auto;
-      box-shadow: 0 3px 8px rgba(27, 94, 32, 0.22);
+    .section-intro-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
     }
 
-    .matrix-axis-bottom {
-      background: var(--terracotta);
-      box-shadow: 0 3px 8px rgba(201, 111, 74, 0.25);
+    .matrix-instruction {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--sage);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    /* Matrix-structuur */
+    .matrix-shell {
+      margin: 0 0 36px;
+    }
+
+    .axis-vertical-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--forest);
+      padding: 8px 0;
+    }
+
+    .axis-vertical-label.bottom {
+      color: var(--terracotta);
+    }
+
+    .axis-pip {
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.5;
     }
 
     .matrix-middle {
       display: grid;
-      grid-template-columns: 155px 1fr 155px;
-      gap: 14px;
+      grid-template-columns: 168px 1fr 168px;
+      gap: 18px;
       align-items: center;
-      margin: 14px 0;
     }
 
-    .matrix-side-label {
-      background: var(--papier-warm);
-      border: 2px dashed rgba(46, 125, 50, 0.35);
-      border-radius: 10px;
+    .axis-horizontal-label {
       padding: 12px 10px;
-      text-align: center;
+      border-top: 1px solid var(--amber);
+      border-bottom: 1px solid rgba(212, 155, 42, 0.35);
+      background: rgba(212, 155, 42, 0.05);
     }
 
-    .matrix-side-label strong {
+    .axis-horizontal-label.left {
+      text-align: right;
+    }
+
+    .axis-horizontal-label.right {
+      text-align: left;
+    }
+
+    .axis-horizontal-label strong {
       display: block;
-      font-family: var(--font-accent);
-      color: var(--donkergroen);
-      font-size: 1.08rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--forest);
       margin-bottom: 4px;
     }
 
-    .matrix-side-label span {
+    .axis-horizontal-label span {
       display: block;
-      font-size: 0.84rem;
-      line-height: 1.35;
-      color: var(--inkt-zacht);
-      font-weight: 700;
+      font-size: 0.81rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
     }
 
+    .axis-uncertain-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #8B6413;
+      background: rgba(212, 155, 42, 0.11);
+      border: 1px solid rgba(212, 155, 42, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+      text-align: center;
+    }
+
+    /* Het eigenlijke 2x2-assenkruis met haarlijnen */
     .matrix-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 20px;
+      padding: 20px;
       position: relative;
-      padding: 14px;
       background:
-        linear-gradient(to right, transparent calc(50% - 1.5px), rgba(27, 94, 32, 0.3) calc(50% - 1.5px), rgba(27, 94, 32, 0.3) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
-        linear-gradient(to bottom, transparent calc(50% - 1.5px), rgba(27, 94, 32, 0.3) calc(50% - 1.5px), rgba(27, 94, 32, 0.3) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
-        var(--creme);
-      border: 2px solid rgba(27, 94, 32, 0.25);
-      border-radius: 14px;
+        /* Verticale 1px middenas */
+        linear-gradient(to right, transparent calc(50% - 0.5px), var(--forest) calc(50% - 0.5px), var(--forest) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        /* Horizontale 1px middenas in subtiel amber */
+        linear-gradient(to bottom, transparent calc(50% - 1px), var(--amber) calc(50% - 1px), var(--amber) calc(50% + 1px), transparent calc(50% + 1px)),
+        var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
     }
 
     .matrix-cell {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 16px;
+      min-height: 178px;
+      padding: 22px 22px 18px;
       text-decoration: none;
-      background: var(--papier-wit);
-      border: 2px solid rgba(46, 125, 50, 0.25);
-      border-radius: 12px;
-      padding: 18px 16px;
-      color: var(--inkt);
-      box-shadow: 0 5px 14px rgba(45, 36, 22, 0.08);
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-top-width: 3px;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      position: relative;
     }
 
     .matrix-cell:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 22px rgba(45, 36, 22, 0.14);
-      border-color: var(--bladgroen);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
     }
 
-    .matrix-cell-1 { border-top: 5px solid var(--bladgroen); }
-    .matrix-cell-2 { border-top: 5px solid var(--mosterdgeel); background: #fffdf2; }
-    .matrix-cell-3 { border-top: 5px solid #8c6d53; }
-    .matrix-cell-4 { border-top: 5px solid var(--terracotta); background: #fffaf7; }
-
-    .matrix-cell-title {
-      font-family: var(--font-accent);
-      font-size: 1.12rem;
-      color: var(--donkergroen);
-      line-height: 1.25;
-      margin: 0;
+    .cell-s1 { border-top-color: var(--s1-accent); }
+    .cell-s2 {
+      border-top-color: var(--s2-accent);
+      background: var(--s2-tint);
+      border-color: var(--s2-border);
+      border-top-color: var(--s2-accent);
+    }
+    .cell-s3 {
+      border-top-color: var(--s3-accent);
+      background: #F4F2EC;
+    }
+    .cell-s4 {
+      border-top-color: var(--terracotta);
+      background: var(--s4-tint);
+      border-color: var(--s4-border);
+      border-top-color: var(--terracotta);
     }
 
-    .matrix-cell-desc {
-      margin: 4px 0 0;
-      font-size: 0.92rem;
-      color: var(--inkt-zacht);
-      font-weight: 600;
-    }
-
-    .matrix-cell-footer {
+    .cell-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
+      gap: 12px;
     }
 
-    .mini-pill {
-      font-family: var(--font-accent);
-      font-size: 1.1rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
+    .cell-num {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--sage);
+      opacity: 0.7;
+    }
+
+    .cell-s2 .cell-num { color: var(--s2-accent); opacity: 0.9; }
+    .cell-s3 .cell-num { color: var(--s3-accent); }
+    .cell-s4 .cell-num { color: var(--s4-accent); }
+
+    .cell-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .badge-wens {
+      background: var(--s2-accent);
+      color: #F7F5F0;
+    }
+
+    .badge-waarschijnlijk {
+      background: var(--terracotta);
+      color: #FCFBF8;
+    }
+
+    .cell-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 6px;
       line-height: 1.2;
     }
 
-    .mini-pill-wens {
-      background: rgba(227, 181, 5, 0.28);
-      color: var(--donkergroen);
+    .cell-s3 .cell-title { color: #393732; }
+    .cell-s4 .cell-title { color: var(--s4-accent); }
+
+    .cell-sub {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
     }
 
-    .mini-pill-waarschijnlijk {
-      background: rgba(201, 111, 74, 0.2);
-      color: #8c3c1e;
+    .cell-link-cue {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .matrix-jump {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--bladgroen);
-      margin-left: auto;
+    .matrix-cell:hover .cell-link-cue {
+      color: var(--forest);
     }
 
-    /* Uitlegblokken kernonzekerheden onder de matrix */
+    /* Toelichting kernonzekerheden onder de matrix */
     .uncertainty-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 20px;
+      margin-bottom: 18px;
     }
 
-    .note-card {
-      background: var(--papier-warm);
-      border-radius: 10px;
-      padding: 16px 18px;
-      border: 1px solid rgba(139, 108, 66, 0.24);
+    .editorial-note {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
     }
 
-    .note-card p {
+    .editorial-note h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 8px;
+    }
+
+    .editorial-note p {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
     }
 
     .uncertainty-callout {
-      background: #fff8e1;
-      border-left: 5px solid var(--mosterdgeel);
-      border-radius: 0 10px 10px 0;
-      padding: 14px 18px;
-      margin-bottom: 22px;
-      font-size: 0.97rem;
+      border-left: 3px solid var(--amber);
+      background: rgba(212, 155, 42, 0.08);
+      padding: 15px 20px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 28px;
     }
 
     .uncertainty-callout strong {
-      color: var(--donkergroen);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #87600E;
+      margin-right: 6px;
     }
 
     /* ==========================================================================
-       9. SCENARIO-SECTIES (3 T/M 6)
+       6. UITKLAPBAAR BLOK (DETAILS / SUMMARY) + KERNCIJFERS DATA-KOLOMMEN
        ========================================================================== */
-    .scenario-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 30px;
-      align-items: start;
-      margin-top: 8px;
-    }
-
-    .scenario-layout.reverse {
-      grid-template-columns: 0.85fr 1.35fr;
-    }
-
-    .scenario-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .info-scrap {
-      background: var(--creme);
-      border: 1px solid rgba(46, 125, 50, 0.18);
-      border-left: 4px solid var(--bladgroen);
-      border-radius: 0 10px 10px 0;
-      padding: 14px 18px;
-    }
-
-    .info-scrap.terracotta-border {
-      border-left-color: var(--terracotta);
-    }
-
-    .info-scrap.mosterd-border {
-      border-left-color: var(--mosterdgeel);
-    }
-
-    .info-scrap-title {
-      font-family: var(--font-accent);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--donkergroen);
-      margin: 0 0 4px;
-      line-height: 1.15;
-    }
-
-    .info-scrap p {
-      margin: 0;
-      font-size: 0.98rem;
-    }
-
-    /* ==========================================================================
-       10. UITKLAPBAAR BLOK (HTML DETAILS / SUMMARY)
-       ========================================================================== */
-    details.scrap-details {
-      margin-top: 24px;
-      background: var(--papier-warm);
-      border: 1.5px dashed rgba(46, 125, 50, 0.42);
-      border-radius: 10px;
+    details.editorial-details {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
       overflow: hidden;
-      transition: background-color 0.2s ease;
     }
 
-    details.scrap-details[open] {
-      background: #fbf4e4;
-      border-style: solid;
-      border-color: rgba(46, 125, 50, 0.35);
+    details.editorial-details[open] {
+      border-color: var(--rule-strong);
     }
 
-    details.scrap-details summary {
+    details.editorial-details summary {
       list-style: none;
       cursor: pointer;
-      padding: 14px 18px;
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--donkergroen);
+      padding: 16px 20px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       user-select: none;
+      transition: background-color 0.18s ease;
     }
 
-    details.scrap-details summary::-webkit-details-marker {
+    details.editorial-details summary:hover {
+      background-color: var(--bg-surface);
+    }
+
+    details.editorial-details summary::-webkit-details-marker {
       display: none;
     }
 
-    .summary-left {
-      display: inline-flex;
+    .summary-title-group {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .summary-badge {
-      font-family: var(--font-accent);
-      font-size: 1.25rem;
-      color: var(--terracotta);
-      font-weight: 700;
+    .summary-main {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--forest);
     }
 
-    .summary-icon {
+    .summary-hint {
+      font-size: 0.82rem;
+      color: var(--sage);
+    }
+
+    .summary-toggle-icon {
       width: 26px;
       height: 26px;
+      border: 1px solid var(--rule-strong);
       border-radius: 50%;
-      background: var(--bladgroen);
-      color: var(--creme);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--forest);
       flex-shrink: 0;
-      transition: transform 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }
 
-    details.scrap-details[open] .summary-icon {
+    details.editorial-details[open] .summary-toggle-icon {
       transform: rotate(45deg);
-      background: var(--terracotta);
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--bg-paper);
     }
 
-    .details-body {
-      padding: 4px 20px 18px;
-      border-top: 1px dashed rgba(139, 108, 66, 0.28);
-      font-size: 0.95rem;
-      color: var(--inkt);
+    .details-content {
+      padding: 20px 22px 22px;
+      border-top: 1px solid var(--rule);
+      background: var(--bg-card);
+      font-size: 0.93rem;
+      color: var(--ink-muted);
     }
 
-    .details-body ul {
-      margin: 12px 0 0;
-      padding-left: 20px;
+    .details-content p {
+      margin: 0 0 10px;
     }
 
-    .details-body li {
-      margin-bottom: 8px;
-    }
-
-    .details-body li:last-child {
+    .details-content p:last-child {
       margin-bottom: 0;
     }
 
-    .details-body p {
-      margin: 12px 0 0;
+    .details-content strong {
+      color: var(--ink);
+    }
+
+    /* 5 strakke datakolommen voor de kerncijfers in Sectie 2 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--forest);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-card.kpi-alert {
+      border-top-color: var(--terracotta);
+    }
+
+    .kpi-card.kpi-positive {
+      border-top-color: var(--amber);
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.kpi-alert .kpi-value {
+      color: var(--terracotta);
+    }
+
+    .kpi-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .kpi-source {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--sage);
+      letter-spacing: 0.03em;
+    }
+
+    /* Fact-strip in de scenario-details */
+    .source-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .source-fact-item {
+      background: var(--bg-paper);
+      border-left: 2px solid var(--sage);
+      padding: 12px 14px;
+    }
+
+    .source-fact-stat {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .source-fact-text {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
     }
 
     /* ==========================================================================
-       11. SECTIE 7 — KEY TAKEAWAYS & FOOTER
+       7. SCENARIO-SECTIES (3 T/M 6) — EIGEN SFEER & 2×2-MINIMAP
        ========================================================================== */
+    .scenario-s1 { background-color: var(--s1-tint); }
+    .scenario-s2 { background-color: var(--s2-tint); }
+    .scenario-s3 { background-color: var(--s3-tint); }
+    .scenario-s4 { background-color: var(--s4-tint); }
+
+    .scenario-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .scenario-s2 .scenario-topbar { border-bottom-color: var(--s2-border); }
+    .scenario-s3 .scenario-topbar { border-bottom-color: var(--s3-border); }
+    .scenario-s4 .scenario-topbar { border-bottom-color: var(--s4-border); }
+
+    .scenario-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Kleine 2×2-minimap in de kopbalk van elk scenario */
+    .minimap {
+      display: grid;
+      grid-template-columns: 12px 12px;
+      grid-template-rows: 12px 12px;
+      gap: 3px;
+      padding: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .minimap span {
+      display: block;
+      background: rgba(28, 33, 30, 0.10);
+      border-radius: 1px;
+    }
+
+    .minimap span.active-s1 { background: var(--s1-accent); }
+    .minimap span.active-s2 { background: var(--s2-accent); }
+    .minimap span.active-s3 { background: var(--s3-accent); }
+    .minimap span.active-s4 { background: var(--terracotta); }
+
+    .scenario-axis-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .scenario-axis-tag strong {
+      color: var(--forest);
+      margin-right: 6px;
+    }
+
+    .scenario-s3 .scenario-axis-tag strong { color: var(--s3-accent); }
+    .scenario-s4 .scenario-axis-tag strong { color: var(--s4-accent); }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border-radius: 3px;
+    }
+
+    .status-wens {
+      background: var(--s2-accent);
+      color: #F7F5F0;
+      box-shadow: inset 0 0 0 1px rgba(212, 155, 42, 0.45);
+    }
+
+    .status-waarschijnlijk {
+      background: var(--terracotta);
+      color: #FCFBF8;
+    }
+
+    .scenario-title-block {
+      margin-bottom: 30px;
+    }
+
+    .scenario-s3 .scenario-title-block h2 { color: #3A3731; }
+    .scenario-s4 .scenario-title-block h2 { color: var(--s4-accent); }
+
+    /* Asymmetrische redactionele layout: tekst + hoge illustratie */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.78fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+
+    .scenario-story-lead {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+
+    .scenario-s2 .scenario-story-lead {
+      border-color: var(--s2-border);
+      border-left-color: var(--s2-accent);
+    }
+
+    .scenario-s3 .scenario-story-lead {
+      border-color: var(--s3-border);
+      border-left-color: var(--s3-accent);
+    }
+
+    .scenario-s4 .scenario-story-lead {
+      border-color: var(--s4-border);
+      border-left-color: var(--terracotta);
+    }
+
+    .story-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--sage);
+      margin: 0 0 10px;
+    }
+
+    .scenario-s3 .story-label { color: var(--s3-accent); }
+    .scenario-s4 .story-label { color: var(--s4-accent); }
+
+    /* Redactionele pull-quote voor kernzinnen (zoals in Scenario 2 & 3) */
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2vw, 1.48rem);
+      line-height: 1.3;
+      color: var(--forest);
+      margin: 0 0 12px;
+      padding-left: 16px;
+      border-left: 2px solid var(--amber);
+    }
+
+    .scenario-s3 .pull-quote {
+      color: #46423B;
+      border-left-color: var(--terracotta);
+    }
+
+    .scenario-story-lead p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    /* Twee kolommen onder Klantbeleving: De ondernemer & Dematerialisatie */
+    .scenario-subgrid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 18px;
+    }
+
+    .scenario-column {
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .scenario-s2 .scenario-column { border-color: var(--s2-border); }
+    .scenario-s3 .scenario-column { border-color: var(--s3-border); }
+    .scenario-s4 .scenario-column { border-color: var(--s4-border); }
+
+    .scenario-column p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .scenario-column p strong {
+      color: var(--ink);
+    }
+
+    .scenario-visual {
+      margin: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .scenario-s2 .scenario-visual { border-color: var(--s2-border); }
+    .scenario-s3 .scenario-visual { border-color: var(--s3-border); }
+    .scenario-s4 .scenario-visual { border-color: var(--s4-border); }
+
+    /* ==========================================================================
+       8. SECTIE 7 — KEY TAKEAWAYS & REDACTIONELE FOOTER
+       ========================================================================== */
+    .section-takeaways {
+      background-color: var(--forest);
+      color: #ECF1ED;
+      padding: 78px 24px 64px;
+    }
+
+    .section-takeaways .kicker {
+      color: var(--amber);
+    }
+
+    .section-takeaways h2 {
+      color: #F7F5F0;
+      margin-bottom: 36px;
+    }
+
     .takeaways-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 20px;
+      gap: 20px;
+      margin-bottom: 52px;
     }
 
-    .takeaway-pin {
-      position: relative;
-      background: var(--creme);
-      border: 1.5px solid rgba(46, 125, 50, 0.22);
-      border-radius: 12px;
-      padding: 22px 20px 18px;
-      box-shadow: 0 5px 14px rgba(45, 36, 22, 0.08);
+    .takeaway-card {
+      background: rgba(247, 245, 240, 0.05);
+      border: 1px solid rgba(247, 245, 240, 0.16);
+      border-top: 2px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Kleine CSS-punaise bovenin elk takeaway-kaartje */
-    .takeaway-pin::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 20px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #f7d959, var(--terracotta));
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    .takeaway-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--amber);
     }
 
-    .takeaway-num {
-      font-family: var(--font-accent);
-      font-size: 1.15rem;
-      color: var(--bladgroen);
-      margin: 0 0 6px;
-      display: block;
-    }
-
-    .takeaway-pin p {
+    .takeaway-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: #F7F5F0;
       margin: 0;
-      font-size: 0.97rem;
+      line-height: 1.25;
     }
 
-    .scrap-footer {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 2px dashed rgba(46, 125, 50, 0.3);
-      text-align: center;
+    .takeaway-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #C7D5CC;
+      line-height: 1.6;
+    }
+
+    .editorial-footer {
+      border-top: 1px solid rgba(247, 245, 240, 0.18);
+      padding-top: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
     }
 
     .footer-source {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-      color: var(--inkt-zacht);
+      margin: 0;
+      font-size: 0.88rem;
+      color: #B6C6BC;
+      line-height: 1.6;
+    }
+
+    .footer-team-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      margin: 0 0 8px;
     }
 
     .footer-names {
-      font-family: var(--font-accent);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--donkergroen);
       margin: 0;
-      line-height: 1.35;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: #F7F5F0;
+      line-height: 1.55;
     }
 
     /* ==========================================================================
-       12. RESPONSIVE DESIGN (TABLET & MOBIEL)
+       9. RESPONSIVE DESIGN (TABLET & MOBIEL)
        ========================================================================== */
-    @media (max-width: 920px) {
+    @media (max-width: 1020px) {
       .nav-toggle {
         display: inline-flex;
       }
@@ -954,13 +1212,13 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(250, 245, 233, 0.98);
-        border-bottom: 2px dashed rgba(46, 125, 50, 0.35);
-        padding: 12px 18px 16px;
+        background: rgba(247, 245, 240, 0.98);
+        border-bottom: 1px solid var(--rule-strong);
+        padding: 12px 24px 18px;
         flex-direction: column;
         align-items: stretch;
         gap: 6px;
-        box-shadow: 0 10px 22px rgba(45, 36, 22, 0.14);
+        box-shadow: 0 14px 30px rgba(22, 56, 40, 0.12);
       }
 
       .nav-links.open {
@@ -968,83 +1226,83 @@
       }
 
       .nav-links a {
-        padding: 10px 14px;
-        font-size: 0.95rem;
-        border-radius: 10px;
+        padding: 11px 14px;
+        font-size: 0.82rem;
       }
 
       .matrix-middle {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
 
-      .matrix-side-label {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        flex-wrap: wrap;
-        padding: 8px 12px;
+      .axis-horizontal-label.left,
+      .axis-horizontal-label.right {
+        text-align: center;
       }
 
-      .matrix-side-label strong {
-        margin-bottom: 0;
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 780px) {
-      main {
-        padding: calc(var(--nav-hoogte) + 22px) 12px 48px;
-        gap: 38px;
+    @media (max-width: 860px) {
+      .editorial-section {
+        padding: 52px 18px;
       }
 
-      .scrap-section {
-        padding: 28px 18px 24px;
+      .section-hero {
+        padding: 32px 18px 52px;
       }
-
-      .washi-tape {
-        width: 84px;
-        height: 22px;
-      }
-
-      .tape-tl { top: -10px; left: -12px; }
-      .tape-tr { top: -10px; right: -12px; }
-      .tape-bl { bottom: -10px; left: -10px; }
-      .tape-br { bottom: -10px; right: -10px; }
 
       .hero-grid,
-      .scenario-layout,
-      .scenario-layout.reverse,
+      .cover-colofon,
+      .scenario-grid,
+      .scenario-subgrid,
       .uncertainty-grid,
-      .takeaways-grid {
+      .takeaways-grid,
+      .editorial-footer {
         grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      /* Zet op mobiel de polaroid steeds netjes onder de hoofdtekst */
-      .scenario-layout.reverse .polaroid-col {
-        order: 2;
+        gap: 24px;
       }
 
       .matrix-grid {
         grid-template-columns: 1fr;
-        background: var(--creme);
-        padding: 10px;
+        background: var(--bg-paper);
+        padding: 14px;
+        gap: 14px;
       }
 
-      .polaroid {
-        max-width: 260px;
+      .matrix-cell {
+        min-height: auto;
       }
     }
 
-    /* Respecteer voorkeur voor verminderde beweging */
+    @media (max-width: 520px) {
+      .nav-inner {
+        padding: 0 16px;
+      }
+
+      .nav-brand-year {
+        display: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-story-lead,
+      .scenario-column,
+      .takeaway-card {
+        padding: 18px;
+      }
+    }
+
+    /* Respecteer gebruikersvoorkeur voor minder beweging */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scrap-section,
-      .polaroid,
-      .matrix-cell {
-        transition: none !important;
-        transform: none !important;
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1052,34 +1310,37 @@
 <body>
 
   <!-- ========================================================================
-       VASTE NAVIGATIEBALK MET ALLE 7 SECTIES
+       VASTE NAVIGATIEBALK MET ALLE 7 SECTIES & LEESVOORTGANG
        ======================================================================== -->
   <header class="top-nav">
     <div class="nav-inner">
-      <a href="#sectie-1" class="nav-brand" aria-label="Terug naar boven">
-        <!-- Klein blad-icoon in SVG -->
-        <svg class="nav-brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="16" fill="#2e7d32" opacity="0.14"/>
-          <path d="M9 24C10 14 18 8 27 8C27 17 21 25 11 25" fill="#2e7d32" stroke="#1b5e20" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M9 27L22 14" stroke="#faf5e9" stroke-width="2" stroke-linecap="round"/>
+      <a href="#sectie-1" class="nav-brand" aria-label="Naar boven">
+        <svg class="nav-brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="2" stroke="#163828" stroke-width="1.4"/>
+          <polygon points="6,14 14,7 22,14" stroke="#163828" stroke-width="1.3" fill="none"/>
+          <line x1="14" y1="7" x2="14" y2="22" stroke="#5E7F6B" stroke-width="1.1"/>
+          <line x1="7" y1="14" x2="7" y2="22" stroke="#163828" stroke-width="1.2"/>
+          <line x1="21" y1="14" x2="21" y2="22" stroke="#163828" stroke-width="1.2"/>
+          <circle cx="14" cy="7" r="2" fill="#D49B2A"/>
         </svg>
-        <span>Tuincentrum 2030</span>
+        <span class="nav-brand-text">Tuincentrum 2030</span>
+        <span class="nav-brand-year">KV9 · HvA</span>
       </a>
 
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">
-        <span>Menu</span>
-        <span aria-hidden="true">☰</span>
+        <span>Inhoud</span>
+        <span aria-hidden="true">≡</span>
       </button>
 
       <nav aria-label="Hoofdnavigatie">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#sectie-1" class="active">1. Titel</a></li>
-          <li><a href="#sectie-2">2. Matrix</a></li>
-          <li><a href="#sectie-3">3. Krachtcentrale</a></li>
-          <li><a href="#sectie-4">4. Abonnement</a></li>
-          <li><a href="#sectie-5">5. Rantsoen</a></li>
-          <li><a href="#sectie-6">6. Op afstand</a></li>
-          <li><a href="#sectie-7">7. Takeaways</a></li>
+          <li><a href="#sectie-1" class="active">01 Titel</a></li>
+          <li><a href="#sectie-2">02 Matrix</a></li>
+          <li><a href="#sectie-3">03 Krachtcentrale</a></li>
+          <li><a href="#sectie-4">04 Abonnement</a></li>
+          <li><a href="#sectie-5">05 Rantsoen</a></li>
+          <li><a href="#sectie-6">06 Op afstand</a></li>
+          <li><a href="#sectie-7">07 Takeaways</a></li>
         </ul>
       </nav>
     </div>
@@ -1089,89 +1350,97 @@
   <main>
 
     <!-- ======================================================================
-         SECTIE 1 — TITEL
+         SECTIE 1 — TITEL (BOTANISCH-EDITORIAL MAGAZINE-COVER)
          ====================================================================== -->
-    <section id="sectie-1" class="scrap-section" aria-labelledby="titel-hoofd">
-      <span class="washi-tape tape-tl tape-groen" aria-hidden="true"></span>
-      <span class="washi-tape tape-tr tape-mosterd" aria-hidden="true"></span>
-      <span class="washi-tape tape-br tape-terracotta" aria-hidden="true"></span>
-
-      <div class="hero-grid">
-        <div>
-          <p class="section-kicker">Sectie 1 · Toekomstverkenning</p>
-          <h1 id="titel-hoofd">De Infrastructurele Revolutie &amp; Het Tuincentrum van 2030</h1>
-          <p class="handwritten-subtitle">Vier toekomstscenario's voor een MKB-tuincentrum</p>
-
-          <div class="meta-card">
-            <p class="meta-group">
-              Groep: Stan van Rijnbach · Jennifer Bankersen · Sil Daniëls · Amarins de Witte · Charlotte van den Kerkhoff · Jippe
-            </p>
-            <p class="meta-course">
-              Keuzevak New Digital Technologies (KV9) · Hogeschool van Amsterdam · Inleverdatum: 6 december 2026
-            </p>
-          </div>
-
-          <div class="method-note">
-            <span class="method-note-label">Over deze presentatie</span>
-            <p>
-              Gebouwd met de scenariomethode: DESTEP-analyse (elke trend met AI- én energielink) → twee kernonzekerheden → 2x2-matrix → vier scenario's → backcasting. De complete uitwerking, de bronnenlijst en het volledige Gemini Deep Research-rapport zijn als apart document bijgevoegd.
-            </p>
-          </div>
+    <section id="sectie-1" class="editorial-section section-hero" aria-labelledby="titel-hoofd">
+      <div class="section-inner">
+        <div class="cover-topbar">
+          <span>Keuzevak New Digital Technologies (KV9) · Hogeschool van Amsterdam</span>
+          <span class="cover-topbar-date">Inleverdatum: 6 december 2026</span>
         </div>
 
-        <!-- Polaroid met getekende SVG-illustratie van kas, planten en zon -->
-        <div class="polaroid-col">
-          <figure class="polaroid polaroid-tilt-right">
-            <div class="polaroid-photo">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Handgetekende illustratie van een kas in de zon omringd door planten">
-                <!-- Lucht & zon -->
-                <rect width="320" height="240" fill="#faf5e9"/>
-                <circle cx="256" cy="52" r="24" fill="#e3b505"/>
-                <g stroke="#e3b505" stroke-width="3" stroke-linecap="round">
-                  <line x1="256" y1="16" x2="256" y2="24"/>
-                  <line x1="256" y1="80" x2="256" y2="88"/>
-                  <line x1="220" y1="52" x2="228" y2="52"/>
-                  <line x1="284" y1="52" x2="292" y2="52"/>
-                  <line x1="231" y1="27" x2="237" y2="33"/>
-                  <line x1="275" y1="71" x2="281" y2="77"/>
-                  <line x1="281" y1="27" x2="275" y2="33"/>
-                  <line x1="237" y1="71" x2="231" y2="77"/>
-                </g>
-                <!-- Achtergrondheuvel -->
-                <path d="M0 185 Q90 162 180 176 T320 170 L320 240 L0 240 Z" fill="#2e7d32" opacity="0.22"/>
-                <path d="M0 198 Q160 185 320 198 L320 240 L0 240 Z" fill="#2e7d32" opacity="0.34"/>
-                <!-- Kas (frame en glazen ruiten) -->
-                <polygon points="56,120 156,64 256,120" fill="#e6f2e6" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
-                <rect x="64" y="120" width="184" height="76" fill="#eef7ee" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
-                <!-- Glasroeden van de kas -->
-                <line x1="110" y1="90" x2="110" y2="196" stroke="#2e7d32" stroke-width="2" opacity="0.7"/>
-                <line x1="156" y1="64" x2="156" y2="196" stroke="#2e7d32" stroke-width="2" opacity="0.7"/>
-                <line x1="202" y1="90" x2="202" y2="196" stroke="#2e7d32" stroke-width="2" opacity="0.7"/>
-                <line x1="64" y1="156" x2="248" y2="156" stroke="#2e7d32" stroke-width="2" opacity="0.6"/>
-                <!-- Deur in het midden -->
-                <rect x="136" y="142" width="40" height="54" fill="#faf5e9" stroke="#1b5e20" stroke-width="2.5"/>
-                <circle cx="169" cy="170" r="2.5" fill="#c96f4a"/>
-                <!-- Planten zichtbaar in en voor de kas -->
-                <!-- Terracotta pot links -->
-                <polygon points="28,186 58,186 53,214 33,214" fill="#c96f4a" stroke="#1b5e20" stroke-width="2" stroke-linejoin="round"/>
-                <rect x="25" y="180" width="36" height="7" rx="2" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M43 180 C30 164 24 150 36 142 C44 152 44 166 43 180 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8"/>
-                <path d="M43 180 C56 162 64 150 52 140 C44 150 43 166 43 180 Z" fill="#1b5e20"/>
-                <path d="M43 180 C41 158 43 142 43 130" stroke="#1b5e20" stroke-width="2" stroke-linecap="round"/>
-                <!-- Terracotta pot rechts -->
-                <polygon points="262,188 292,188 287,214 267,214" fill="#c96f4a" stroke="#1b5e20" stroke-width="2" stroke-linejoin="round"/>
-                <rect x="259" y="182" width="36" height="7" rx="2" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M277 182 C266 168 263 156 274 150 C280 158 279 170 277 182 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8"/>
-                <path d="M277 182 C289 166 296 155 285 147 C278 156 277 170 277 182 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8"/>
-                <!-- Planten binnen in de kas -->
-                <circle cx="88" cy="184" r="10" fill="#2e7d32" opacity="0.75"/>
-                <circle cx="102" cy="186" r="8" fill="#1b5e20" opacity="0.65"/>
-                <circle cx="212" cy="184" r="10" fill="#2e7d32" opacity="0.75"/>
-                <circle cx="228" cy="186" r="8" fill="#1b5e20" opacity="0.65"/>
-              </svg>
-            </div>
-            <figcaption class="polaroid-caption">Het tuincentrum van 2030</figcaption>
+        <div class="hero-grid">
+          <div>
+            <p class="kicker">01 · Toekomstverkenning</p>
+            <h1 id="titel-hoofd">De Infrastructurele Revolutie &amp; Het Tuincentrum van 2030</h1>
+            <p class="hero-subtitle">Vier toekomstscenario's voor een MKB-tuincentrum</p>
+            <p class="hero-lead">
+              Gebouwd met de scenariomethode: DESTEP-analyse (elke trend met AI- én energielink) → twee kernonzekerheden → 2x2-matrix → vier scenario's → backcasting.
+            </p>
+          </div>
+
+          <!-- Redactionele lijntekening: architectonische kas, herbarium-plant en gouden zonnelijnen -->
+          <figure class="editorial-figure">
+            <svg viewBox="0 0 360 278" width="100%" role="img" aria-label="Redactionele lijntekening van een kas met botanische bladeren, zonne-energie en AI-dataknooppunten">
+              <!-- Zachte cirkelzon -->
+              <circle cx="278" cy="58" r="27" fill="#D49B2A" opacity="0.15"/>
+              <circle cx="278" cy="58" r="13" fill="none" stroke="#D49B2A" stroke-width="1.3"/>
+              <!-- Zonnestralen naar kasdak -->
+              <line x1="262" y1="69" x2="210" y2="104" stroke="#D49B2A" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="268" y1="75" x2="236" y2="117" stroke="#D49B2A" stroke-width="1" stroke-dasharray="3 4"/>
+
+              <!-- Architectonische kas in bosgroene haarlijnen -->
+              <polygon points="44,140 162,72 280,140" fill="#F7F5F0" stroke="#163828" stroke-width="1.5"/>
+              <rect x="54" y="140" width="216" height="92" fill="#FCFBF8" stroke="#163828" stroke-width="1.5"/>
+              <line x1="108" y1="104" x2="108" y2="232" stroke="#5E7F6B" stroke-width="0.9"/>
+              <line x1="162" y1="72" x2="162" y2="232" stroke="#163828" stroke-width="1.1"/>
+              <line x1="216" y1="104" x2="216" y2="232" stroke="#5E7F6B" stroke-width="0.9"/>
+              <line x1="54" y1="184" x2="270" y2="184" stroke="#5E7F6B" stroke-width="0.8"/>
+
+              <!-- Zonnepaneel-raster op het rechter dakvlak -->
+              <line x1="184" y1="85" x2="184" y2="140" stroke="#D49B2A" stroke-width="1"/>
+              <line x1="205" y1="97" x2="205" y2="140" stroke="#D49B2A" stroke-width="1"/>
+              <line x1="228" y1="110" x2="228" y2="140" stroke="#D49B2A" stroke-width="1"/>
+              <line x1="162" y1="112" x2="230" y2="112" stroke="#D49B2A" stroke-width="1"/>
+
+              <!-- Herbarium-botanische tak in de kas -->
+              <path d="M116 232 C116 194 122 168 132 150" fill="none" stroke="#163828" stroke-width="1.3"/>
+              <path d="M119 206 C102 198 94 186 100 174 C112 178 118 192 119 206 Z" fill="#5E7F6B" opacity="0.28" stroke="#163828" stroke-width="1.1"/>
+              <path d="M123 188 C138 180 146 168 140 156 C128 162 123 176 123 188 Z" fill="#5E7F6B" opacity="0.2" stroke="#163828" stroke-width="1.1"/>
+              <path d="M128 164 C118 154 116 142 124 134 C132 142 132 154 128 164 Z" fill="none" stroke="#163828" stroke-width="1.1"/>
+
+              <!-- Geometrische AI/energie-knooppunten -->
+              <polyline points="216,184 248,160 302,160" fill="none" stroke="#C45D3E" stroke-width="1.15"/>
+              <circle cx="162" cy="72" r="3.5" fill="#D49B2A" stroke="#163828" stroke-width="1.2"/>
+              <circle cx="216" cy="184" r="3.5" fill="#C45D3E"/>
+              <circle cx="302" cy="160" r="3.5" fill="#FCFBF8" stroke="#C45D3E" stroke-width="1.4"/>
+              <text x="302" y="150" text-anchor="middle" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.06em">AI / DATA</text>
+
+              <!-- Grondlijn -->
+              <line x1="22" y1="232" x2="338" y2="232" stroke="#163828" stroke-width="1.2"/>
+              <text x="54" y="252" fill="#5E7F6B" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="0.08em">FIG. 01 — ENERGIE · BOTANIE · 2030</text>
+            </svg>
+            <figcaption class="editorial-figcaption">
+              <span>MKB-Tuincentrum</span>
+              <span>4 Scenario's</span>
+            </figcaption>
           </figure>
+        </div>
+
+        <div class="cover-colofon">
+          <div>
+            <p class="mono-label">Onderzoeksgroep</p>
+            <p class="colofon-names">
+              Stan van Rijnbach · Jennifer Bankersen · Sil Daniëls · Amarins de Witte · Charlotte van den Kerkhoff · Jippe
+            </p>
+          </div>
+          <div>
+            <p class="mono-label">Scenariomethode &amp; bijlage</p>
+            <div class="method-bar" aria-label="Processtappen scenariomethode">
+              <span class="method-step">DESTEP</span>
+              <span class="method-arrow">→</span>
+              <span class="method-step">2 Kernonzekerheden</span>
+              <span class="method-arrow">→</span>
+              <span class="method-step">2×2-Matrix</span>
+              <span class="method-arrow">→</span>
+              <span class="method-step">4 Scenario's</span>
+              <span class="method-arrow">→</span>
+              <span class="method-step">Backcasting</span>
+            </div>
+            <p class="colofon-doc">
+              De complete uitwerking, de bronnenlijst en het volledige Gemini Deep Research-rapport zijn als apart document bijgevoegd.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1179,558 +1448,730 @@
     <!-- ======================================================================
          SECTIE 2 — DE SCENARIOMATRIX
          ====================================================================== -->
-    <section id="sectie-2" class="scrap-section" aria-labelledby="titel-matrix">
-      <span class="washi-tape tape-top-center tape-terracotta" aria-hidden="true"></span>
-      <span class="washi-tape tape-bl tape-groen" aria-hidden="true"></span>
+    <section id="sectie-2" class="editorial-section section-matrix" aria-labelledby="titel-matrix">
+      <div class="section-inner">
+        <div class="section-intro-row">
+          <div>
+            <p class="kicker">02 · Twee kernonzekerheden</p>
+            <h2 id="titel-matrix">De Scenariomatrix</h2>
+          </div>
+          <p class="matrix-instruction">Klik op een kwadrant om direct naar het scenario te gaan ↓</p>
+        </div>
 
-      <p class="section-kicker">Sectie 2 · Twee kernonzekerheden</p>
-      <h2 id="titel-matrix">De Scenariomatrix</h2>
-
-      <!-- Echte 2x2-matrix als HTML-grid met verticale en horizontale as -->
-      <div class="matrix-wrapper" role="region" aria-label="2x2 Scenariomatrix">
-        <div class="matrix-axis-top">▲ HOGE energie-autonomie</div>
-
-        <div class="matrix-middle">
-          <div class="matrix-side-label">
-            <strong>← PRODUCT</strong>
-            <span>de klant koopt bezit</span>
+        <div class="matrix-shell" role="region" aria-label="2x2 Scenariomatrix">
+          <div class="axis-vertical-label">
+            <span class="axis-pip" aria-hidden="true"></span>
+            <span>↑ HOGE energie-autonomie</span>
+            <span class="axis-pip" aria-hidden="true"></span>
           </div>
 
-          <div class="matrix-grid">
-            <!-- Linksboven: Scenario 1 -->
-            <a href="#sectie-3" class="matrix-cell matrix-cell-1" data-jump="#sectie-3">
-              <div>
-                <p class="matrix-cell-title">1 · DE GROENE KRACHTCENTRALE</p>
-                <p class="matrix-cell-desc">het centrum als eigen energiebedrijf</p>
-              </div>
-              <div class="matrix-cell-footer">
-                <span class="matrix-jump">Naar scenario 1 ↓</span>
-              </div>
-            </a>
+          <div class="matrix-middle">
+            <div class="axis-horizontal-label left">
+              <strong>← PRODUCT</strong>
+              <span>de klant koopt bezit</span>
+            </div>
 
-            <!-- Rechtsboven: Scenario 2 -->
-            <a href="#sectie-4" class="matrix-cell matrix-cell-2" data-jump="#sectie-4">
-              <div>
-                <p class="matrix-cell-title">2 · HET LEVENDE ABONNEMENT</p>
-                <p class="matrix-cell-desc">gegarandeerd groen als dienst</p>
-              </div>
-              <div class="matrix-cell-footer">
-                <span class="mini-pill mini-pill-wens">Wensscenario</span>
-                <span class="matrix-jump">Naar scenario 2 ↓</span>
-              </div>
-            </a>
+            <div class="matrix-grid">
+              <!-- Linksboven: Scenario 1 -->
+              <a href="#sectie-3" class="matrix-cell cell-s1" data-jump="#sectie-3">
+                <div>
+                  <div class="cell-head">
+                    <span class="cell-num">01</span>
+                  </div>
+                  <p class="cell-title">1 · DE GROENE KRACHTCENTRALE</p>
+                  <p class="cell-sub">het centrum als eigen energiebedrijf</p>
+                </div>
+                <span class="cell-link-cue">Bekijk scenario 01 →</span>
+              </a>
 
-            <!-- Linksonder: Scenario 3 -->
-            <a href="#sectie-5" class="matrix-cell matrix-cell-3" data-jump="#sectie-5">
-              <div>
-                <p class="matrix-cell-title">3 · DE KAS OP RANTSOEN</p>
-                <p class="matrix-cell-desc">klem tussen net en kosten</p>
-              </div>
-              <div class="matrix-cell-footer">
-                <span class="matrix-jump">Naar scenario 3 ↓</span>
-              </div>
-            </a>
+              <!-- Rechtsboven: Scenario 2 -->
+              <a href="#sectie-4" class="matrix-cell cell-s2" data-jump="#sectie-4">
+                <div>
+                  <div class="cell-head">
+                    <span class="cell-num">02</span>
+                    <span class="cell-badge badge-wens">Wensscenario</span>
+                  </div>
+                  <p class="cell-title">2 · HET LEVENDE ABONNEMENT</p>
+                  <p class="cell-sub">gegarandeerd groen als dienst</p>
+                </div>
+                <span class="cell-link-cue">Bekijk scenario 02 →</span>
+              </a>
 
-            <!-- Rechtsonder: Scenario 4 -->
-            <a href="#sectie-6" class="matrix-cell matrix-cell-4" data-jump="#sectie-6">
-              <div>
-                <p class="matrix-cell-title">4 · GROEN OP AFSTAND</p>
-                <p class="matrix-cell-desc">het platform wint de klant</p>
-              </div>
-              <div class="matrix-cell-footer">
-                <span class="mini-pill mini-pill-waarschijnlijk">Meest waarschijnlijk</span>
-                <span class="matrix-jump">Naar scenario 4 ↓</span>
-              </div>
-            </a>
+              <!-- Linksonder: Scenario 3 -->
+              <a href="#sectie-5" class="matrix-cell cell-s3" data-jump="#sectie-5">
+                <div>
+                  <div class="cell-head">
+                    <span class="cell-num">03</span>
+                  </div>
+                  <p class="cell-title">3 · DE KAS OP RANTSOEN</p>
+                  <p class="cell-sub">klem tussen net en kosten</p>
+                </div>
+                <span class="cell-link-cue">Bekijk scenario 03 →</span>
+              </a>
+
+              <!-- Rechtsonder: Scenario 4 -->
+              <a href="#sectie-6" class="matrix-cell cell-s4" data-jump="#sectie-6">
+                <div>
+                  <div class="cell-head">
+                    <span class="cell-num">04</span>
+                    <span class="cell-badge badge-waarschijnlijk">Meest waarschijnlijk</span>
+                  </div>
+                  <p class="cell-title">4 · GROEN OP AFSTAND</p>
+                  <p class="cell-sub">het platform wint de klant</p>
+                </div>
+                <span class="cell-link-cue">Bekijk scenario 04 →</span>
+              </a>
+            </div>
+
+            <div class="axis-horizontal-label right">
+              <strong>SERVICE →</strong>
+              <span>de klant koopt resultaat (dematerialisatie)</span>
+            </div>
           </div>
 
-          <div class="matrix-side-label">
-            <strong>SERVICE →</strong>
-            <span>de klant koopt resultaat (dematerialisatie)</span>
+          <div class="axis-uncertain-note">
+            ↔ Horizontale as (dematerialisatie) = meest onzekere as: afhankelijk van gedrag en vertrouwen
+          </div>
+
+          <div class="axis-vertical-label bottom">
+            <span class="axis-pip" aria-hidden="true"></span>
+            <span>↓ LAGE energie-autonomie</span>
+            <span class="axis-pip" aria-hidden="true"></span>
           </div>
         </div>
 
-        <div class="matrix-axis-bottom">▼ LAGE energie-autonomie</div>
-      </div>
-
-      <!-- Uitleg van de twee kernonzekerheden -->
-      <div class="uncertainty-grid">
-        <div class="note-card">
-          <h3>Kernonzekerheid 1: Energie-autonomie</h3>
-          <p>
-            De verticale as zet <strong>hoge energie-autonomie</strong> af tegen <strong>lage energie-autonomie</strong>: beschikt het tuincentrum over een eigen energievoorziening, of blijft het afhankelijk van het elektriciteitsnet en stijgende kosten?
-          </p>
+        <!-- Uitleg van de twee kernonzekerheden -->
+        <div class="uncertainty-grid">
+          <div class="editorial-note">
+            <p class="mono-label">Verticale as · Infrastructuur</p>
+            <h3>Energie-autonomie</h3>
+            <p>
+              Zet <strong>hoge energie-autonomie</strong> af tegen <strong>lage energie-autonomie</strong>: slaagt het MKB-tuincentrum erin zelf energie op te wekken en te sturen, of blijft het afhankelijk van het net en oplopende kosten?
+            </p>
+          </div>
+          <div class="editorial-note">
+            <p class="mono-label">Horizontale as · Consumptiemodel</p>
+            <h3>Product vs. dematerialisatie</h3>
+            <p>
+              Zet <strong>productverkoop</strong> (de klant koopt bezit) af tegen <strong>service</strong> (de klant koopt resultaat via dematerialisatie).
+            </p>
+          </div>
         </div>
-        <div class="note-card">
-          <h3>Kernonzekerheid 2: Consumptiemodel (product vs. dematerialisatie)</h3>
-          <p>
-            De horizontale as zet <strong>productverkoop</strong> (de klant koopt bezit) af tegen <strong>service</strong> (de klant koopt resultaat via dematerialisatie).
-          </p>
-        </div>
-      </div>
 
-      <div class="uncertainty-callout">
-        <strong>Meest onzekere as:</strong> de dematerialisatie-as is de meest onzekere van de twee, omdat die afhangt van gedrag en vertrouwen.
-      </div>
-
-      <!-- Uitklapblok: Kerncijfers uit het onderzoek -->
-      <details class="scrap-details">
-        <summary>
-          <span class="summary-left">
-            <span>Kerncijfers uit het onderzoek</span>
-            <span class="summary-badge">(klik om uit te klappen)</span>
-          </span>
-          <span class="summary-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="details-body">
-          <ul>
-            <li>Datacenters namen in 2025 <strong>5,0%</strong> van alle Nederlandse elektriciteit af (CBS, 2026).</li>
-            <li><strong>15.498 bedrijven</strong> op de wachtlijst voor een netaansluiting (Netbeheer Nederland, 2026).</li>
-            <li>Winstmarge tuincentra zakt van <strong>5% (2025)</strong> naar <strong>1% (2030)</strong> bij ongewijzigd beleid (Tuinbranche Nederland, 2026).</li>
-            <li>Btw-verhoging op sierteelt kost tuincentra circa <strong>6% netto-omzet</strong> (Decisio, 2026).</li>
-            <li>Een energiehub verdient zich indicatief in <strong>±5 jaar</strong> terug (<strong>+1,8 procentpunt</strong> EBIT-marge).</li>
-          </ul>
+        <div class="uncertainty-callout">
+          <strong>Meest onzekere as</strong>
+          De dematerialisatie-as is de meest onzekere van de twee, omdat die afhangt van gedrag en vertrouwen.
         </div>
-      </details>
+
+        <!-- Uitklapblok: Kerncijfers uit het onderzoek in 5 strakke datakolommen -->
+        <details class="editorial-details">
+          <summary>
+            <span class="summary-title-group">
+              <span class="summary-main">Kerncijfers uit het onderzoek</span>
+              <span class="summary-hint">5 sleuteldata uit CBS, Netbeheer Nederland, Tuinbranche Nederland &amp; Decisio</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-value">5,0%</div>
+                <p class="kpi-desc">Datacenters namen in 2025 5,0% van alle Nederlandse elektriciteit af.</p>
+                <span class="kpi-source">CBS, 2026</span>
+              </div>
+
+              <div class="kpi-card kpi-alert">
+                <div class="kpi-value">15.498</div>
+                <p class="kpi-desc">Bedrijven op de wachtlijst voor een netaansluiting.</p>
+                <span class="kpi-source">Netbeheer Nederland, 2026</span>
+              </div>
+
+              <div class="kpi-card kpi-alert">
+                <div class="kpi-value">5% → 1%</div>
+                <p class="kpi-desc">Winstmarge tuincentra zakt van 5% (2025) naar 1% (2030) bij ongewijzigd beleid.</p>
+                <span class="kpi-source">Tuinbranche Nederland, 2026</span>
+              </div>
+
+              <div class="kpi-card kpi-alert">
+                <div class="kpi-value">±6%</div>
+                <p class="kpi-desc">Btw-verhoging op sierteelt kost tuincentra circa 6% netto-omzet.</p>
+                <span class="kpi-source">Decisio, 2026</span>
+              </div>
+
+              <div class="kpi-card kpi-positive">
+                <div class="kpi-value">±5 jaar</div>
+                <p class="kpi-desc">Een energiehub verdient zich indicatief in ±5 jaar terug (+1,8 procentpunt EBIT-marge).</p>
+                <span class="kpi-source">Indicatieve terugverdientijd</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- ======================================================================
          SECTIE 3 — SCENARIO 1: DE GROENE KRACHTCENTRALE
          ====================================================================== -->
-    <section id="sectie-3" class="scrap-section" aria-labelledby="titel-s1">
-      <span class="washi-tape tape-tl tape-mosterd" aria-hidden="true"></span>
-      <span class="washi-tape tape-tr tape-groen" aria-hidden="true"></span>
-
-      <p class="section-kicker">Sectie 3 · Scenario 1</p>
-      <h2 id="titel-s1">De Groene Krachtcentrale</h2>
-      <div class="quadrant-tag">Hoge energie-autonomie × productverkoop</div>
-
-      <div class="scenario-layout">
-        <div class="scenario-cards">
-          <div class="info-scrap">
-            <h3 class="info-scrap-title">Klantbeleving</h3>
-            <p>
-              Mevrouw Jansen laadt haar auto op eigen zonnestroom; de medewerker adviseert met een AR-bril die per plant herkomst en verzorging toont.
-            </p>
-          </div>
-
-          <div class="info-scrap mosterd-border">
-            <h3 class="info-scrap-title">De ondernemer</h3>
-            <p>
-              Een energiebedrijf dat ook planten verkoopt — zonnepanelen, batterij en AI-sturing; Physical AI (sorteerrobot) en edge computing in de kas. Praktijkvoorbeelden: Tuincentrum Coppelmans (Veldhoven) en Intratuin Heerhugowaard.
-            </p>
-          </div>
-
-          <div class="info-scrap terracotta-border">
-            <h3 class="info-scrap-title">Dematerialisatie</h3>
-            <p>
-              Beperkt — het product blijft centraal, de energie eromheen wordt een dienst.
-            </p>
+    <section id="sectie-3" class="editorial-section scenario-s1" aria-labelledby="titel-s1">
+      <div class="section-inner">
+        <div class="scenario-topbar">
+          <div class="scenario-meta-left">
+            <!-- 2×2-minimap: linksboven actief -->
+            <div class="minimap" aria-label="Positie in matrix: linksboven">
+              <span class="active-s1"></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="scenario-axis-tag">
+              <strong>SCENARIO 01</strong> Hoge energie-autonomie × productverkoop
+            </span>
           </div>
         </div>
 
-        <!-- Polaroid Scenario 1: Kas met zonnepanelen, sterke zon en bloeiende planten -->
-        <div class="polaroid-col">
-          <figure class="polaroid polaroid-tilt-right">
-            <div class="polaroid-photo">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Illustratie van een kas met zonnepanelen onder een felle zon en planten">
-                <rect width="320" height="240" fill="#faf5e9"/>
-                <!-- Grote zon -->
-                <circle cx="72" cy="54" r="26" fill="#e3b505"/>
-                <g stroke="#e3b505" stroke-width="3.2" stroke-linecap="round">
-                  <line x1="72" y1="14" x2="72" y2="23"/>
-                  <line x1="72" y1="85" x2="72" y2="94"/>
-                  <line x1="32" y1="54" x2="41" y2="54"/>
-                  <line x1="103" y1="54" x2="112" y2="54"/>
-                  <line x1="44" y1="26" x2="50" y2="32"/>
-                  <line x1="94" y1="76" x2="100" y2="82"/>
-                  <line x1="100" y1="26" x2="94" y2="32"/>
-                  <line x1="50" y1="76" x2="44" y2="82"/>
-                </g>
-                <!-- Bodem -->
-                <rect x="0" y="190" width="320" height="50" fill="#2e7d32" opacity="0.22"/>
-                <!-- Kas met zonnepanelen op het dak -->
-                <polygon points="88,124 188,66 288,124" fill="#1b5e20" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/>
-                <!-- Zonnepaneel-raster op het dak -->
-                <line x1="138" y1="95" x2="238" y2="95" stroke="#e3b505" stroke-width="2"/>
-                <line x1="188" y1="66" x2="188" y2="124" stroke="#e3b505" stroke-width="2"/>
-                <line x1="148" y1="90" x2="148" y2="124" stroke="#faf5e9" stroke-width="1.5" opacity="0.7"/>
-                <line x1="228" y1="90" x2="228" y2="124" stroke="#faf5e9" stroke-width="1.5" opacity="0.7"/>
-                <!-- Kas onderbouw -->
-                <rect x="98" y="124" width="180" height="70" fill="#eef7ee" stroke="#1b5e20" stroke-width="3"/>
-                <line x1="158" y1="124" x2="158" y2="194" stroke="#2e7d32" stroke-width="2"/>
-                <line x1="218" y1="124" x2="218" y2="194" stroke="#2e7d32" stroke-width="2"/>
-                <!-- Batterij- / laadsymbool naast de kas -->
-                <rect x="34" y="138" width="42" height="56" rx="6" fill="#2e7d32" stroke="#1b5e20" stroke-width="2.5"/>
-                <rect x="46" y="131" width="18" height="7" rx="2" fill="#1b5e20"/>
-                <polygon points="57,147 45,168 54,168 51,185 65,162 56,162" fill="#e3b505"/>
-                <!-- Planten voor de kas -->
-                <polygon points="116,184 142,184 138,208 120,208" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M129 184 C118 168 118 156 129 152 C140 156 140 168 129 184 Z" fill="#2e7d32"/>
-                <polygon points="236,184 262,184 258,208 240,208" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M249 184 C236 168 238 154 249 148 C260 154 262 168 249 184 Z" fill="#2e7d32"/>
-              </svg>
+        <div class="scenario-title-block">
+          <h2 id="titel-s1">De Groene Krachtcentrale</h2>
+        </div>
+
+        <div class="scenario-grid">
+          <div>
+            <div class="scenario-story-lead">
+              <p class="story-label">Klantbeleving</p>
+              <p>
+                Mevrouw Jansen laadt haar auto op eigen zonnestroom; de medewerker adviseert met een AR-bril die per plant herkomst en verzorging toont.
+              </p>
             </div>
-            <figcaption class="polaroid-caption">Eigen zonnestroom &amp; kas</figcaption>
+
+            <div class="scenario-subgrid">
+              <div class="scenario-column">
+                <p class="story-label">De ondernemer</p>
+                <p>
+                  Een energiebedrijf dat ook planten verkoopt — zonnepanelen, batterij en AI-sturing; Physical AI (sorteerrobot) en edge computing in de kas. <strong>Praktijkvoorbeelden:</strong> Tuincentrum Coppelmans (Veldhoven) en Intratuin Heerhugowaard.
+                </p>
+              </div>
+              <div class="scenario-column">
+                <p class="story-label">Dematerialisatie</p>
+                <p>
+                  <strong>Beperkt</strong> — het product blijft centraal, de energie eromheen wordt een dienst.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redactionele SVG Scenario 1: Kas + zonne-opwek + batterij/laadstroom + planten -->
+          <figure class="scenario-visual">
+            <svg viewBox="0 0 340 295" width="100%" role="img" aria-label="Redactionele lijntekening van een zelfvoorzienende kas met zonnepanelen, batterij-opslag en planten">
+              <!-- Zon en straling -->
+              <circle cx="62" cy="52" r="24" fill="#D49B2A" opacity="0.18"/>
+              <circle cx="62" cy="52" r="11" fill="none" stroke="#D49B2A" stroke-width="1.5"/>
+              <line x1="78" y1="62" x2="132" y2="94" stroke="#D49B2A" stroke-width="1.1" stroke-dasharray="3 4"/>
+              <line x1="72" y1="70" x2="112" y2="108" stroke="#D49B2A" stroke-width="1.1" stroke-dasharray="3 4"/>
+
+              <!-- Kas met zonnepanelen op het dak -->
+              <polygon points="84,126 190,66 296,126" fill="#163828" fill-opacity="0.08" stroke="#163828" stroke-width="1.5"/>
+              <!-- Zonnepaneel-lijnen in amber -->
+              <line x1="118" y1="107" x2="262" y2="107" stroke="#D49B2A" stroke-width="1.2"/>
+              <line x1="150" y1="89" x2="230" y2="89" stroke="#D49B2A" stroke-width="1.2"/>
+              <line x1="152" y1="88" x2="152" y2="126" stroke="#D49B2A" stroke-width="1"/>
+              <line x1="190" y1="66" x2="190" y2="126" stroke="#163828" stroke-width="1.2"/>
+              <line x1="228" y1="88" x2="228" y2="126" stroke="#D49B2A" stroke-width="1"/>
+
+              <!-- Kasgevel -->
+              <rect x="94" y="126" width="192" height="96" fill="#FCFBF8" stroke="#163828" stroke-width="1.5"/>
+              <line x1="158" y1="126" x2="158" y2="222" stroke="#5E7F6B" stroke-width="0.9"/>
+              <line x1="222" y1="126" x2="222" y2="222" stroke="#5E7F6B" stroke-width="0.9"/>
+              <line x1="94" y1="174" x2="286" y2="174" stroke="#5E7F6B" stroke-width="0.8"/>
+
+              <!-- Batterij / energiehub links -->
+              <rect x="30" y="148" width="44" height="74" rx="2" fill="#F6F4EC" stroke="#163828" stroke-width="1.5"/>
+              <rect x="44" y="142" width="16" height="6" fill="#163828"/>
+              <rect x="38" y="186" width="28" height="28" fill="#D49B2A" opacity="0.35"/>
+              <rect x="38" y="162" width="28" height="20" fill="#163828" opacity="0.22"/>
+              <!-- Energiestroom van dak naar batterij -->
+              <polyline points="118,107 52,107 52,142" fill="none" stroke="#D49B2A" stroke-width="1.4"/>
+              <circle cx="52" cy="107" r="3" fill="#D49B2A"/>
+
+              <!-- Botanische plant in kas -->
+              <path d="M190 222 C190 190 194 166 202 150" fill="none" stroke="#163828" stroke-width="1.3"/>
+              <path d="M192 198 C176 190 172 178 180 168 C190 174 192 186 192 198 Z" fill="#5E7F6B" opacity="0.32" stroke="#163828" stroke-width="1"/>
+              <path d="M195 182 C210 174 216 162 208 152 C196 158 195 170 195 182 Z" fill="#5E7F6B" opacity="0.24" stroke="#163828" stroke-width="1"/>
+
+              <!-- AR / Edge knooppunt -->
+              <circle cx="246" cy="154" r="4" fill="#FCFBF8" stroke="#163828" stroke-width="1.4"/>
+              <circle cx="246" cy="154" r="12" fill="none" stroke="#D49B2A" stroke-width="0.9" stroke-dasharray="2 3"/>
+
+              <!-- Grondlijn & technische legenda -->
+              <line x1="18" y1="222" x2="322" y2="222" stroke="#163828" stroke-width="1.2"/>
+              <text x="52" y="242" text-anchor="middle" fill="#163828" font-family="IBM Plex Mono, monospace" font-size="8">OPSLAG</text>
+              <text x="190" y="242" text-anchor="middle" fill="#5E7F6B" font-family="IBM Plex Mono, monospace" font-size="8">ZON + EDGE + AR-ADVIES</text>
+              <text x="170" y="272" text-anchor="middle" fill="#5E7F6B" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.06em">FIG. 02 — EIGEN ENERGIEBEDRIJF</text>
+            </svg>
+            <figcaption class="editorial-figcaption">
+              <span>Scenario 01</span>
+              <span>Product + Eigen Energie</span>
+            </figcaption>
           </figure>
         </div>
-      </div>
 
-      <details class="scrap-details">
-        <summary>
-          <span class="summary-left">
-            <span>Uitleg &amp; bronnen</span>
-            <span class="summary-badge">(Scenario 1)</span>
-          </span>
-          <span class="summary-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="details-body">
-          <p>
-            Onderbouwing met <strong>Netbeheer Nederland (2026)</strong> en <strong>IEA World Energy Outlook 2026</strong>.
-          </p>
-          <p>
-            <strong>Extra cijfer:</strong> einde salderingsregeling per 1 januari 2027 — teruglevering nog maar circa <strong>€0,05/kWh</strong>.
-          </p>
-        </div>
-      </details>
+        <details class="editorial-details">
+          <summary>
+            <span class="summary-title-group">
+              <span class="summary-main">Uitleg &amp; bronnen</span>
+              <span class="summary-hint">Netbeheer Nederland (2026) · IEA World Energy Outlook 2026</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <div class="source-facts">
+              <div class="source-fact-item">
+                <span class="source-fact-stat">Onderbouwing</span>
+                <p class="source-fact-text">Onderbouwing met <strong>Netbeheer Nederland (2026)</strong> en <strong>IEA World Energy Outlook 2026</strong>.</p>
+              </div>
+              <div class="source-fact-item" style="border-left-color: var(--amber);">
+                <span class="source-fact-stat">± €0,05 / kWh per 1 jan 2027</span>
+                <p class="source-fact-text">Extra cijfer: einde salderingsregeling per <strong>1 januari 2027</strong> — teruglevering nog maar circa <strong>€0,05/kWh</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- ======================================================================
          SECTIE 4 — SCENARIO 2: HET LEVENDE ABONNEMENT (WENSSCENARIO)
          ====================================================================== -->
-    <section id="sectie-4" class="scrap-section" aria-labelledby="titel-s2">
-      <span class="washi-tape tape-tl tape-groen" aria-hidden="true"></span>
-      <span class="washi-tape tape-br tape-mosterd" aria-hidden="true"></span>
+    <section id="sectie-4" class="editorial-section scenario-s2" aria-labelledby="titel-s2">
+      <div class="section-inner">
+        <div class="scenario-topbar">
+          <div class="scenario-meta-left">
+            <!-- 2×2-minimap: rechtsboven actief -->
+            <div class="minimap" aria-label="Positie in matrix: rechtsboven">
+              <span></span>
+              <span class="active-s2"></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="scenario-axis-tag">
+              <strong>SCENARIO 02</strong> Hoge energie-autonomie × dematerialisatie
+            </span>
+          </div>
+          <span class="status-pill status-wens">★ Wensscenario</span>
+        </div>
 
-      <div class="section-header-row">
-        <div>
-          <p class="section-kicker">Sectie 4 · Scenario 2</p>
+        <div class="scenario-title-block">
           <h2 id="titel-s2">Het Levende Abonnement</h2>
         </div>
-        <span class="sticker-badge sticker-wens">★ Wensscenario</span>
-      </div>
-      <div class="quadrant-tag">Hoge energie-autonomie × dematerialisatie</div>
 
-      <div class="scenario-layout reverse">
-        <!-- Polaroid Scenario 2: Weelderige planten met zonlicht en groei-sensor -->
-        <div class="polaroid-col">
-          <figure class="polaroid polaroid-tilt-left">
-            <div class="polaroid-photo">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Illustratie van gezonde planten met zon, kas op de achtergrond en sensorsignalen">
-                <rect width="320" height="240" fill="#faf5e9"/>
-                <!-- Zon -->
-                <circle cx="262" cy="48" r="22" fill="#e3b505"/>
-                <path d="M262 18 V23 M262 73 V78 M232 48 H237 M287 48 H292" stroke="#e3b505" stroke-width="3" stroke-linecap="round"/>
-                <!-- Kas op de achtergrond -->
-                <polygon points="30,118 86,84 142,118" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
-                <rect x="38" y="118" width="96" height="58" fill="#eef7ee" stroke="#2e7d32" stroke-width="2"/>
-                <line x1="86" y1="84" x2="86" y2="176" stroke="#2e7d32" stroke-width="1.5" opacity="0.6"/>
-                <!-- Vensterbank / balkonrand -->
-                <rect x="0" y="176" width="320" height="64" fill="#2e7d32" opacity="0.16"/>
-                <line x1="0" y1="176" x2="320" y2="176" stroke="#1b5e20" stroke-width="2" opacity="0.4"/>
-                <!-- Grote weelderige plant in terracotta pot centraal -->
-                <polygon points="136,158 204,158 194,212 146,212" fill="#c96f4a" stroke="#1b5e20" stroke-width="2.5" stroke-linejoin="round"/>
-                <rect x="130" y="148" width="80" height="12" rx="3" fill="#c96f4a" stroke="#1b5e20" stroke-width="2.5"/>
-                <!-- Bladeren -->
-                <path d="M170 148 C142 126 122 98 144 82 C164 96 168 124 170 148 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M170 148 C198 122 220 96 196 80 C178 96 172 124 170 148 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M170 148 C160 112 162 76 170 58 C180 76 180 112 170 148 Z" fill="#1b5e20"/>
-                <!-- Sensorpinnetje met subtiele verbindingsboogjes -->
-                <line x1="194" y1="148" x2="206" y2="122" stroke="#1b5e20" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="207" cy="120" r="5" fill="#e3b505" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M216 112 A12 12 0 0 1 219 126" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
-                <path d="M222 106 A20 20 0 0 1 226 130" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                <!-- Klein extra plantje rechts -->
-                <polygon points="242,174 278,174 273,208 247,208" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M260 174 C248 158 248 146 260 140 C272 146 272 158 260 174 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8"/>
-              </svg>
+        <div class="scenario-grid">
+          <div>
+            <div class="scenario-story-lead">
+              <p class="story-label">Klantbeleving</p>
+              <blockquote class="pull-quote">“Gegarandeerd groen, het hele jaar”</blockquote>
+              <p>
+                Noah (29) koopt geen planten maar een abonnement: "gegarandeerd groen, het hele jaar". Sensoren meten vocht en licht, de app waarschuwt vóórdat een plant sterft, vervanging binnen 48 uur.
+              </p>
             </div>
-            <figcaption class="polaroid-caption">Gegarandeerd groen, het hele jaar</figcaption>
+
+            <div class="scenario-subgrid">
+              <div class="scenario-column">
+                <p class="story-label">De ondernemer</p>
+                <p>
+                  Een serviceplatform met een kas eraan — AI monitort duizenden tuinen en balkons; Web3-token voor loyaliteit.
+                </p>
+              </div>
+              <div class="scenario-column">
+                <p class="story-label">Dematerialisatie</p>
+                <p>
+                  <strong>Volledig</strong> — maar balanslicht opgebouwd (fabrikantenlease, diensten zonder voorraad).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redactionele SVG Scenario 2: Herbarium-kamerplant met dunne technische sensor-annotaties -->
+          <figure class="scenario-visual">
+            <svg viewBox="0 0 340 295" width="100%" role="img" aria-label="Herbarium-lijntekening van een kamerplant met subtiele technische annotaties voor vocht, licht en 48-uurs vervanging">
+              <!-- Fijne kas-silhouet op de achtergrond -->
+              <polygon points="32,96 76,66 120,96" fill="none" stroke="#5E7F6B" stroke-width="1" opacity="0.45"/>
+              <rect x="38" y="96" width="76" height="44" fill="none" stroke="#5E7F6B" stroke-width="1" opacity="0.45"/>
+              <!-- Zon-accent rechtsboven -->
+              <circle cx="282" cy="48" r="18" fill="#D49B2A" opacity="0.18"/>
+              <circle cx="282" cy="48" r="8" fill="none" stroke="#D49B2A" stroke-width="1.3"/>
+
+              <!-- Centrale botanische plant in terracotta-omlijnde pot -->
+              <polygon points="122,184 198,184 188,242 132,242" fill="#C45D3E" fill-opacity="0.16" stroke="#163828" stroke-width="1.4"/>
+              <rect x="116" y="174" width="88" height="10" fill="#FCFBF8" stroke="#163828" stroke-width="1.4"/>
+
+              <!-- Stelen en gedetailleerde bladeren -->
+              <path d="M160 174 C156 136 158 100 160 72" fill="none" stroke="#163828" stroke-width="1.4"/>
+              <path d="M160 156 C132 142 114 118 126 96 C146 106 156 132 160 156 Z" fill="#2E6B4F" fill-opacity="0.22" stroke="#163828" stroke-width="1.2"/>
+              <path d="M160 144 C188 128 206 106 194 84 C174 96 164 122 160 144 Z" fill="#2E6B4F" fill-opacity="0.30" stroke="#163828" stroke-width="1.2"/>
+              <path d="M160 112 C144 92 146 70 160 56 C174 70 176 92 160 112 Z" fill="#2E6B4F" fill-opacity="0.16" stroke="#163828" stroke-width="1.2"/>
+              <!-- Nerfjes -->
+              <line x1="160" y1="156" x2="132" y2="108" stroke="#163828" stroke-width="0.7" opacity="0.6"/>
+              <line x1="160" y1="144" x2="188" y2="96" stroke="#163828" stroke-width="0.7" opacity="0.6"/>
+
+              <!-- Sensor in potgrond -->
+              <line x1="184" y1="174" x2="196" y2="152" stroke="#163828" stroke-width="1.4"/>
+              <circle cx="197" cy="150" r="4" fill="#D49B2A" stroke="#163828" stroke-width="1.2"/>
+
+              <!-- Technische annotatielijnen: LICHT, VOCHT, 48U VERVANGING -->
+              <!-- LICHT -->
+              <polyline points="196,94 234,76 286,76" fill="none" stroke="#D49B2A" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <circle cx="196" cy="94" r="3" fill="#D49B2A"/>
+              <text x="286" y="71" text-anchor="end" fill="#163828" font-family="IBM Plex Mono, monospace" font-size="8.5">LICHT</text>
+
+              <!-- VOCHT -->
+              <polyline points="202,150 242,150 296,150" fill="none" stroke="#2E6B4F" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <text x="296" y="145" text-anchor="end" fill="#2E6B4F" font-family="IBM Plex Mono, monospace" font-size="8.5">VOCHT</text>
+
+              <!-- 48U VERVANGING -->
+              <polyline points="116,179 68,179 42,202" fill="none" stroke="#C45D3E" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <circle cx="116" cy="179" r="3" fill="#C45D3E"/>
+              <text x="28" y="216" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="8.2">48U VERVANGING</text>
+
+              <!-- Basis -->
+              <line x1="22" y1="242" x2="318" y2="242" stroke="#163828" stroke-width="1.2"/>
+              <text x="170" y="272" text-anchor="middle" fill="#2E6B4F" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.06em">FIG. 03 — BOTANIE ALS SERVICE</text>
+            </svg>
+            <figcaption class="editorial-figcaption">
+              <span>Scenario 02 · Wensscenario</span>
+              <span>Abonnement + Sensoren</span>
+            </figcaption>
           </figure>
         </div>
 
-        <div class="scenario-cards">
-          <div class="info-scrap mosterd-border">
-            <h3 class="info-scrap-title">Klantbeleving</h3>
-            <p>
-              Noah (29) koopt geen planten maar een abonnement: "gegarandeerd groen, het hele jaar". Sensoren meten vocht en licht, de app waarschuwt vóórdat een plant sterft, vervanging binnen 48 uur.
-            </p>
+        <details class="editorial-details">
+          <summary>
+            <span class="summary-title-group">
+              <span class="summary-main">Uitleg &amp; bronnen</span>
+              <span class="summary-hint">CBS-bevolkingsprognose · Tuinretail 2030 · Centraal Beheer/RIVM (2026)</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <div class="source-facts">
+              <div class="source-fact-item" style="border-left-color: var(--s2-accent);">
+                <span class="source-fact-stat">22,6% 65+ in 2030</span>
+                <p class="source-fact-text">Onderbouwing met <strong>CBS-bevolkingsprognose</strong> (22,6% 65+ in 2030).</p>
+              </div>
+              <div class="source-fact-item" style="border-left-color: var(--amber);">
+                <span class="source-fact-stat">10% alternatieve omzet</span>
+                <p class="source-fact-text"><strong>Tuinretail 2030</strong> (doel: 10% van de omzet uit alternatieve verdienmodellen).</p>
+              </div>
+              <div class="source-fact-item" style="border-left-color: var(--terracotta);">
+                <span class="source-fact-stat">46,5% versteende tuinen</span>
+                <p class="source-fact-text">Extra cijfer: <strong>46,5%</strong> van de Nederlandse tuinen is nog versteend (<strong>Centraal Beheer/RIVM, 2026</strong>).</p>
+              </div>
+            </div>
           </div>
-
-          <div class="info-scrap">
-            <h3 class="info-scrap-title">De ondernemer</h3>
-            <p>
-              Een serviceplatform met een kas eraan — AI monitort duizenden tuinen en balkons; Web3-token voor loyaliteit.
-            </p>
-          </div>
-
-          <div class="info-scrap terracotta-border">
-            <h3 class="info-scrap-title">Dematerialisatie</h3>
-            <p>
-              Volledig — maar balanslicht opgebouwd (fabrikantenlease, diensten zonder voorraad).
-            </p>
-          </div>
-        </div>
+        </details>
       </div>
-
-      <details class="scrap-details">
-        <summary>
-          <span class="summary-left">
-            <span>Uitleg &amp; bronnen</span>
-            <span class="summary-badge">(Scenario 2)</span>
-          </span>
-          <span class="summary-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="details-body">
-          <p>
-            Onderbouwing met <strong>CBS-bevolkingsprognose</strong> (<strong>22,6%</strong> 65+ in 2030) en <strong>Tuinretail 2030</strong> (doel: <strong>10%</strong> van de omzet uit alternatieve verdienmodellen).
-          </p>
-          <p>
-            <strong>Extra cijfer:</strong> <strong>46,5%</strong> van de Nederlandse tuinen is nog versteend (Centraal Beheer/RIVM, 2026).
-          </p>
-        </div>
-      </details>
     </section>
 
     <!-- ======================================================================
          SECTIE 5 — SCENARIO 3: DE KAS OP RANTSOEN
          ====================================================================== -->
-    <section id="sectie-5" class="scrap-section" aria-labelledby="titel-s3">
-      <span class="washi-tape tape-tr tape-terracotta" aria-hidden="true"></span>
-      <span class="washi-tape tape-bl tape-donkergroen" aria-hidden="true"></span>
-
-      <p class="section-kicker">Sectie 5 · Scenario 3</p>
-      <h2 id="titel-s3">De Kas op Rantsoen</h2>
-      <div class="quadrant-tag">Lage energie-autonomie × productverkoop</div>
-
-      <div class="scenario-layout">
-        <div class="scenario-cards">
-          <div class="info-scrap terracotta-border">
-            <h3 class="info-scrap-title">Klantbeleving</h3>
-            <p>
-              De kas is half verwarmd en sluit om 16.00 uur "i.v.m. energiekosten"; het vertrouwde centrum verschraalt.
-            </p>
-          </div>
-
-          <div class="info-scrap">
-            <h3 class="info-scrap-title">De ondernemer</h3>
-            <p>
-              Wilde wel verduurzamen, maar de netaansluiting kwam niet (wachtlijst) en de financiering evenmin; geen slimme technologie, papieren lijsten. De btw-verhoging op sierteelt (naar 21%) drukt extra.
-            </p>
-          </div>
-
-          <div class="info-scrap mosterd-border">
-            <h3 class="info-scrap-title">Dematerialisatie</h3>
-            <p>
-              Afwezig — en dat is precies de kwetsbaarheid.
-            </p>
+    <section id="sectie-5" class="editorial-section scenario-s3" aria-labelledby="titel-s3">
+      <div class="section-inner">
+        <div class="scenario-topbar">
+          <div class="scenario-meta-left">
+            <!-- 2×2-minimap: linksonder actief -->
+            <div class="minimap" aria-label="Positie in matrix: linksonder">
+              <span></span>
+              <span></span>
+              <span class="active-s3"></span>
+              <span></span>
+            </div>
+            <span class="scenario-axis-tag">
+              <strong>SCENARIO 03</strong> Lage energie-autonomie × productverkoop
+            </span>
           </div>
         </div>
 
-        <!-- Polaroid Scenario 3: Kas met wolken voor de zon, bordje 16:00 en sobere planten -->
-        <div class="polaroid-col">
-          <figure class="polaroid polaroid-tilt-right">
-            <div class="polaroid-photo">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Illustratie van een kas achter wolken met een bordje 16:00 en enkele planten">
-                <rect width="320" height="240" fill="#f3ecde"/>
-                <!-- Half verscholen zon achter wolk -->
-                <circle cx="242" cy="54" r="20" fill="#e3b505" opacity="0.72"/>
-                <path d="M214 70 H268 A14 14 0 0 0 264 44 A18 18 0 0 0 230 46 A12 12 0 0 0 214 70 Z" fill="#faf5e9" stroke="#8c7a62" stroke-width="2"/>
-                <path d="M44 64 H92 A11 11 0 0 0 88 44 A14 14 0 0 0 60 46 A10 10 0 0 0 44 64 Z" fill="#faf5e9" stroke="#8c7a62" stroke-width="2"/>
-                <!-- Bodem -->
-                <rect x="0" y="188" width="320" height="52" fill="#c96f4a" opacity="0.16"/>
-                <!-- Kas -->
-                <polygon points="54,122 146,72 238,122" fill="#e8e2d5" stroke="#1b5e20" stroke-width="2.5" stroke-linejoin="round"/>
-                <rect x="64" y="122" width="164" height="68" fill="#f2ede2" stroke="#1b5e20" stroke-width="2.5"/>
-                <line x1="146" y1="72" x2="146" y2="190" stroke="#1b5e20" stroke-width="2" opacity="0.5"/>
-                <line x1="105" y1="98" x2="105" y2="190" stroke="#1b5e20" stroke-width="1.5" opacity="0.4"/>
-                <line x1="187" y1="98" x2="187" y2="190" stroke="#1b5e20" stroke-width="1.5" opacity="0.4"/>
-                <!-- Bordje aan de deur: 16:00 -->
-                <rect x="116" y="138" width="60" height="32" rx="4" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <text x="146" y="159" text-anchor="middle" fill="#faf5e9" font-family="Nunito, sans-serif" font-weight="800" font-size="14">16:00</text>
-                <!-- Hangende plant in pot rechts -->
-                <polygon points="256,178 286,178 281,206 261,206" fill="#c96f4a" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M271 178 C268 160 256 156 248 166" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
-                <path d="M271 178 C275 162 288 158 294 168" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
-                <ellipse cx="247" cy="168" rx="6" ry="3.5" fill="#2e7d32"/>
-                <ellipse cx="294" cy="170" rx="6" ry="3.5" fill="#2e7d32"/>
-              </svg>
+        <div class="scenario-title-block">
+          <h2 id="titel-s3">De Kas op Rantsoen</h2>
+        </div>
+
+        <div class="scenario-grid">
+          <div>
+            <div class="scenario-story-lead">
+              <p class="story-label">Klantbeleving</p>
+              <blockquote class="pull-quote">“Sluit om 16.00 uur i.v.m. energiekosten”</blockquote>
+              <p>
+                De kas is half verwarmd en sluit om 16.00 uur "i.v.m. energiekosten"; het vertrouwde centrum verschraalt.
+              </p>
             </div>
-            <figcaption class="polaroid-caption">Sluit om 16.00 uur</figcaption>
+
+            <div class="scenario-subgrid">
+              <div class="scenario-column">
+                <p class="story-label">De ondernemer</p>
+                <p>
+                  Wilde wel verduurzamen, maar de netaansluiting kwam niet (wachtlijst) en de financiering evenmin; geen slimme technologie, papieren lijsten. De btw-verhoging op sierteelt (naar 21%) drukt extra.
+                </p>
+              </div>
+              <div class="scenario-column">
+                <p class="story-label">Dematerialisatie</p>
+                <p>
+                  <strong>Afwezig</strong> — en dat is precies de kwetsbaarheid.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redactionele SVG Scenario 3: Sobere half-verwarmde kas, onderbroken netlijn & bordje 16:00 -->
+          <figure class="scenario-visual">
+            <svg viewBox="0 0 340 295" width="100%" role="img" aria-label="Ingetogen lijntekening van een half verwarmde kas met onderbroken netaansluiting en sluitingstijd 16:00">
+              <!-- Gedempte zon achter bewolking -->
+              <circle cx="268" cy="54" r="16" fill="#D49B2A" opacity="0.25"/>
+              <path d="M236 68 H292 A12 12 0 0 0 288 46 A16 16 0 0 0 256 48 A11 11 0 0 0 236 68 Z" fill="#ECEAE4" stroke="#5E5A53" stroke-width="1.2"/>
+
+              <!-- Onderbroken netaansluiting links -->
+              <line x1="22" y1="166" x2="54" y2="166" stroke="#C45D3E" stroke-width="1.4"/>
+              <line x1="68" y1="166" x2="86" y2="166" stroke="#5E5A53" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <!-- Breuk-markering -->
+              <line x1="57" y1="158" x2="65" y2="174" stroke="#C45D3E" stroke-width="1.4"/>
+              <line x1="65" y1="158" x2="57" y2="174" stroke="#C45D3E" stroke-width="1.4"/>
+              <text x="22" y="150" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="7.8">WACHTLIJST</text>
+
+              <!-- Kas (linkerhelft leeg/koud gearceerd, rechterhelft sober) -->
+              <polygon points="86,128 182,74 278,128" fill="#ECEAE4" stroke="#5E5A53" stroke-width="1.5"/>
+              <rect x="94" y="128" width="176" height="94" fill="#FCFBF8" stroke="#5E5A53" stroke-width="1.5"/>
+              <!-- Half-verwarmd contrast: linkerhelft gedempte arcering -->
+              <rect x="95" y="129" width="87" height="92" fill="#5E5A53" opacity="0.08"/>
+              <line x1="182" y1="74" x2="182" y2="222" stroke="#5E5A53" stroke-width="1.3"/>
+              <line x1="138" y1="102" x2="138" y2="222" stroke="#5E5A53" stroke-width="0.8" opacity="0.5"/>
+              <line x1="226" y1="102" x2="226" y2="222" stroke="#5E5A53" stroke-width="0.8" opacity="0.5"/>
+
+              <!-- Strak bordje: 16:00 -->
+              <rect x="148" y="152" width="68" height="32" fill="#ECEAE4" stroke="#C45D3E" stroke-width="1.4"/>
+              <text x="182" y="172" text-anchor="middle" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="12">16:00</text>
+
+              <!-- Enkele sobere hangende plant rechts -->
+              <polygon points="282,196 312,196 307,222 287,222" fill="#5E5A53" opacity="0.16" stroke="#5E5A53" stroke-width="1.2"/>
+              <path d="M297 196 C295 178 282 176 276 186" fill="none" stroke="#5E5A53" stroke-width="1.3"/>
+              <path d="M297 196 C300 180 312 178 318 188" fill="none" stroke="#5E5A53" stroke-width="1.3"/>
+
+              <!-- Grondlijn -->
+              <line x1="18" y1="222" x2="322" y2="222" stroke="#5E5A53" stroke-width="1.2"/>
+              <text x="138" y="242" text-anchor="middle" fill="#5E5A53" font-family="IBM Plex Mono, monospace" font-size="8">HALF VERWARMD</text>
+              <text x="236" y="242" text-anchor="middle" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="8">21% BTW</text>
+              <text x="170" y="272" text-anchor="middle" fill="#5E5A53" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.06em">FIG. 04 — KLEM TUSSEN NET EN KOSTEN</text>
+            </svg>
+            <figcaption class="editorial-figcaption">
+              <span>Scenario 03</span>
+              <span>Netcongestie + Kostendruk</span>
+            </figcaption>
           </figure>
         </div>
-      </div>
 
-      <details class="scrap-details">
-        <summary>
-          <span class="summary-left">
-            <span>Uitleg &amp; bronnen</span>
-            <span class="summary-badge">(Scenario 3)</span>
-          </span>
-          <span class="summary-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="details-body">
-          <p>
-            Onderbouwing met <strong>Tuinbranche Nederland</strong> (marge naar <strong>1%</strong> in 2030) en <strong>Decisio (2026)</strong>.
-          </p>
-          <p>
-            <strong>Extra:</strong> EPBD IV-laadpaalplicht per 1 januari 2027 en energielabel D in 2030.
-          </p>
-        </div>
-      </details>
+        <details class="editorial-details">
+          <summary>
+            <span class="summary-title-group">
+              <span class="summary-main">Uitleg &amp; bronnen</span>
+              <span class="summary-hint">Tuinbranche Nederland · Decisio (2026) · EPBD IV</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <div class="source-facts">
+              <div class="source-fact-item" style="border-left-color: var(--terracotta);">
+                <span class="source-fact-stat">Marge naar 1% in 2030</span>
+                <p class="source-fact-text">Onderbouwing met <strong>Tuinbranche Nederland</strong> (marge naar 1% in 2030) en <strong>Decisio (2026)</strong>.</p>
+              </div>
+              <div class="source-fact-item" style="border-left-color: var(--s3-accent);">
+                <span class="source-fact-stat">EPBD IV &amp; Energielabel D</span>
+                <p class="source-fact-text">Extra: <strong>EPBD IV-laadpaalplicht</strong> per <strong>1 januari 2027</strong> en <strong>energielabel D</strong> in 2030.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
     <!-- ======================================================================
          SECTIE 6 — SCENARIO 4: GROEN OP AFSTAND (MEEST WAARSCHIJNLIJK)
          ====================================================================== -->
-    <section id="sectie-6" class="scrap-section" aria-labelledby="titel-s4">
-      <span class="washi-tape tape-tl tape-terracotta" aria-hidden="true"></span>
-      <span class="washi-tape tape-br tape-groen" aria-hidden="true"></span>
+    <section id="sectie-6" class="editorial-section scenario-s4" aria-labelledby="titel-s4">
+      <div class="section-inner">
+        <div class="scenario-topbar">
+          <div class="scenario-meta-left">
+            <!-- 2×2-minimap: rechtsonder actief -->
+            <div class="minimap" aria-label="Positie in matrix: rechtsonder">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span class="active-s4"></span>
+            </div>
+            <span class="scenario-axis-tag">
+              <strong>SCENARIO 04</strong> Lage energie-autonomie × dematerialisatie
+            </span>
+          </div>
+          <span class="status-pill status-waarschijnlijk">● Meest waarschijnlijk</span>
+        </div>
 
-      <div class="section-header-row">
-        <div>
-          <p class="section-kicker">Sectie 6 · Scenario 4</p>
+        <div class="scenario-title-block">
           <h2 id="titel-s4">Groen op Afstand</h2>
         </div>
-        <span class="sticker-badge sticker-waarschijnlijk">● Meest waarschijnlijk</span>
-      </div>
-      <div class="quadrant-tag">Lage energie-autonomie × dematerialisatie</div>
 
-      <div class="scenario-layout reverse">
-        <!-- Polaroid Scenario 4: Cloud boven kas-afhaalpunt en ingepakte plant -->
-        <div class="polaroid-col">
-          <figure class="polaroid polaroid-tilt-left">
-            <div class="polaroid-photo">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Illustratie van een cloud boven een kas-afhaalpunt met een plant in een verzenddoos">
-                <rect width="320" height="240" fill="#faf5e9"/>
-                <!-- Subtiele zon -->
-                <circle cx="58" cy="48" r="18" fill="#e3b505" opacity="0.8"/>
-                <!-- Cloud / platform in de lucht -->
-                <path d="M126 74 H216 A18 18 0 0 0 212 38 A26 26 0 0 0 162 34 A20 20 0 0 0 126 74 Z" fill="#ffffff" stroke="#1b5e20" stroke-width="2.5"/>
-                <!-- Stippellijnen van cloud naar kas/doos -->
-                <line x1="170" y1="78" x2="170" y2="112" stroke="#c96f4a" stroke-width="2.2" stroke-dasharray="4 4"/>
-                <line x1="154" y1="78" x2="112" y2="116" stroke="#c96f4a" stroke-width="2" stroke-dasharray="4 4"/>
-                <!-- Kas op achtergrond (afhaalpunt) -->
-                <polygon points="34,132 94,98 154,132" fill="#e6f2e6" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
-                <rect x="42" y="132" width="104" height="58" fill="#eef7ee" stroke="#2e7d32" stroke-width="2"/>
-                <line x1="94" y1="98" x2="94" y2="190" stroke="#2e7d32" stroke-width="1.5" opacity="0.5"/>
-                <!-- Bodem -->
-                <rect x="0" y="190" width="320" height="50" fill="#2e7d32" opacity="0.16"/>
-                <!-- Plant in een afhaaldoos op de voorgrond -->
-                <path d="M222 146 C206 126 206 108 222 100 C238 108 238 126 222 146 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
-                <path d="M222 146 C238 130 254 124 252 110 C238 112 228 128 222 146 Z" fill="#1b5e20"/>
-                <path d="M222 146 C206 130 190 124 192 110 C206 112 216 128 222 146 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="1.8"/>
-                <!-- Verzenddoos -->
-                <rect x="184" y="144" width="76" height="56" rx="4" fill="#d8b082" stroke="#1b5e20" stroke-width="2.5"/>
-                <line x1="184" y1="158" x2="260" y2="158" stroke="#1b5e20" stroke-width="2"/>
-                <!-- Barcode / GS1-label op de doos -->
-                <rect x="196" y="168" width="34" height="22" rx="2" fill="#faf5e9" stroke="#1b5e20" stroke-width="1.5"/>
-                <line x1="201" y1="173" x2="201" y2="185" stroke="#1b5e20" stroke-width="2"/>
-                <line x1="206" y1="173" x2="206" y2="185" stroke="#1b5e20" stroke-width="1.2"/>
-                <line x1="210" y1="173" x2="210" y2="185" stroke="#1b5e20" stroke-width="2.2"/>
-                <line x1="216" y1="173" x2="216" y2="185" stroke="#1b5e20" stroke-width="1.4"/>
-                <line x1="221" y1="173" x2="221" y2="185" stroke="#1b5e20" stroke-width="2"/>
-              </svg>
+        <div class="scenario-grid">
+          <div>
+            <div class="scenario-story-lead">
+              <p class="story-label">Klantbeleving</p>
+              <p>
+                Noah heeft ook hier een groen-abonnement, maar van een platform; advies komt van een AI-assistent in de cloud en het centrum is alleen nog afhaalpunt.
+              </p>
             </div>
-            <figcaption class="polaroid-caption">Cloud-platform &amp; afhaalpunt</figcaption>
+
+            <div class="scenario-subgrid">
+              <div class="scenario-column">
+                <p class="story-label">De ondernemer</p>
+                <p>
+                  Verliest de klantrelatie aan platforms met datacenters, data en bezorgnetwerken; door <strong>agentic commerce</strong> besta je zonder machine-leesbare productdata (<strong>GS1</strong>) niet voor AI-agenten.
+                </p>
+              </div>
+              <div class="scenario-column">
+                <p class="story-label">Dematerialisatie</p>
+                <p>
+                  <strong>Volledig aan de vraagkant</strong>, maar de waarde lekt weg naar het platform.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redactionele SVG Scenario 4: Cloud-platform boven afhaalpunt-kas en GS1-pakket -->
+          <figure class="scenario-visual">
+            <svg viewBox="0 0 340 295" width="100%" role="img" aria-label="Diagrammatische lijntekening van een cloud-platform boven een tuincentrum-afhaalpunt met GS1-barcode">
+              <!-- Cloud-platform bovenaan -->
+              <rect x="86" y="28" width="168" height="46" rx="23" fill="#2C4454" fill-opacity="0.09" stroke="#2C4454" stroke-width="1.5"/>
+              <text x="170" y="55" text-anchor="middle" fill="#2C4454" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em">CLOUD PLATFORM / AI</text>
+
+              <!-- Datastromen vanuit de cloud -->
+              <line x1="128" y1="74" x2="96" y2="128" stroke="#2C4454" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="212" y1="74" x2="244" y2="132" stroke="#C45D3E" stroke-width="1.4"/>
+              <circle cx="128" cy="74" r="3" fill="#2C4454"/>
+              <circle cx="212" cy="74" r="3" fill="#C45D3E"/>
+
+              <!-- Kleine kas links (gereduceerd tot afhaalpunt) -->
+              <polygon points="32,162 96,128 160,162" fill="#EEF1F3" stroke="#2C4454" stroke-width="1.3"/>
+              <rect x="40" y="162" width="112" height="60" fill="#FCFBF8" stroke="#2C4454" stroke-width="1.3"/>
+              <line x1="96" y1="128" x2="96" y2="222" stroke="#2C4454" stroke-width="0.8" opacity="0.45"/>
+              <rect x="64" y="182" width="64" height="22" fill="#EEF1F3" stroke="#2C4454" stroke-width="1"/>
+              <text x="96" y="196" text-anchor="middle" fill="#2C4454" font-family="IBM Plex Mono, monospace" font-size="7.5">AFHAALPUNT</text>
+
+              <!-- Plant in verzenddoos met GS1-streepjescode rechts -->
+              <path d="M244 162 C230 144 232 128 244 120 C256 128 258 144 244 162 Z" fill="#5E7F6B" opacity="0.28" stroke="#2C4454" stroke-width="1.2"/>
+              <path d="M244 162 C258 148 272 142 270 130 C258 134 250 146 244 162 Z" fill="none" stroke="#2C4454" stroke-width="1.2"/>
+              <rect x="200" y="162" width="88" height="60" fill="#FCFBF8" stroke="#2C4454" stroke-width="1.5"/>
+              <line x1="200" y1="176" x2="288" y2="176" stroke="#2C4454" stroke-width="1"/>
+
+              <!-- GS1-barcode label -->
+              <rect x="212" y="184" width="44" height="28" fill="#EEF1F3" stroke="#C45D3E" stroke-width="1.1"/>
+              <line x1="218" y1="189" x2="218" y2="203" stroke="#2C4454" stroke-width="1.8"/>
+              <line x1="223" y1="189" x2="223" y2="203" stroke="#2C4454" stroke-width="1"/>
+              <line x1="227" y1="189" x2="227" y2="203" stroke="#2C4454" stroke-width="2.1"/>
+              <line x1="233" y1="189" x2="233" y2="203" stroke="#2C4454" stroke-width="1.1"/>
+              <line x1="238" y1="189" x2="238" y2="203" stroke="#2C4454" stroke-width="1.8"/>
+              <line x1="244" y1="189" x2="244" y2="203" stroke="#2C4454" stroke-width="1"/>
+              <line x1="249" y1="189" x2="249" y2="203" stroke="#2C4454" stroke-width="1.8"/>
+              <text x="234" y="210" text-anchor="middle" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="6.5" font-weight="600">GS1</text>
+
+              <!-- Grondlijn -->
+              <line x1="18" y1="222" x2="322" y2="222" stroke="#2C4454" stroke-width="1.2"/>
+              <text x="96" y="242" text-anchor="middle" fill="#2C4454" font-family="IBM Plex Mono, monospace" font-size="8">LOKALE KAS</text>
+              <text x="244" y="242" text-anchor="middle" fill="#C45D3E" font-family="IBM Plex Mono, monospace" font-size="8">AGENTIC COMMERCE</text>
+              <text x="170" y="272" text-anchor="middle" fill="#2C4454" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="0.06em">FIG. 05 — WAARDE LEKT WEG</text>
+            </svg>
+            <figcaption class="editorial-figcaption">
+              <span>Scenario 04 · Meest waarschijnlijk</span>
+              <span>Platform + GS1-data</span>
+            </figcaption>
           </figure>
         </div>
 
-        <div class="scenario-cards">
-          <div class="info-scrap terracotta-border">
-            <h3 class="info-scrap-title">Klantbeleving</h3>
-            <p>
-              Noah heeft ook hier een groen-abonnement, maar van een platform; advies komt van een AI-assistent in de cloud en het centrum is alleen nog afhaalpunt.
-            </p>
+        <details class="editorial-details">
+          <summary>
+            <span class="summary-title-group">
+              <span class="summary-main">Uitleg &amp; bronnen</span>
+              <span class="summary-hint">CreditSights (2026) · CBS (2026)</span>
+            </span>
+            <span class="summary-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="details-content">
+            <div class="source-facts">
+              <div class="source-fact-item" style="border-left-color: var(--terracotta);">
+                <span class="source-fact-stat">14% → 38% AI-gebruik in 1 jaar</span>
+                <p class="source-fact-text">Onderbouwing met <strong>CreditSights (2026)</strong> en <strong>CBS (2026)</strong>: AI-gebruik in de handel steeg in één jaar van <strong>14%</strong> naar <strong>38%</strong>.</p>
+              </div>
+            </div>
           </div>
-
-          <div class="info-scrap">
-            <h3 class="info-scrap-title">De ondernemer</h3>
-            <p>
-              Verliest de klantrelatie aan platforms met datacenters, data en bezorgnetwerken; door agentic commerce besta je zonder machine-leesbare productdata (GS1) niet voor AI-agenten.
-            </p>
-          </div>
-
-          <div class="info-scrap mosterd-border">
-            <h3 class="info-scrap-title">Dematerialisatie</h3>
-            <p>
-              Volledig aan de vraagkant, maar de waarde lekt weg naar het platform.
-            </p>
-          </div>
-        </div>
+        </details>
       </div>
-
-      <details class="scrap-details">
-        <summary>
-          <span class="summary-left">
-            <span>Uitleg &amp; bronnen</span>
-            <span class="summary-badge">(Scenario 4)</span>
-          </span>
-          <span class="summary-icon" aria-hidden="true">+</span>
-        </summary>
-        <div class="details-body">
-          <p>
-            Onderbouwing met <strong>CreditSights (2026)</strong> en <strong>CBS (2026)</strong>: AI-gebruik in de handel steeg in één jaar van <strong>14%</strong> naar <strong>38%</strong>.
-          </p>
-        </div>
-      </details>
     </section>
 
     <!-- ======================================================================
-         SECTIE 7 — KEY TAKEAWAYS & FOOTER
+         SECTIE 7 — KEY TAKEAWAYS & REDACTIONELE FOOTER
          ====================================================================== -->
-    <section id="sectie-7" class="scrap-section" aria-labelledby="titel-takeaways">
-      <span class="washi-tape tape-top-center tape-groen" aria-hidden="true"></span>
-      <span class="washi-tape tape-bl tape-mosterd" aria-hidden="true"></span>
-      <span class="washi-tape tape-br tape-terracotta" aria-hidden="true"></span>
+    <section id="sectie-7" class="editorial-section section-takeaways" aria-labelledby="titel-takeaways">
+      <div class="section-inner">
+        <p class="kicker">07 · Conclusies &amp; handelingsperspectief</p>
+        <h2 id="titel-takeaways">Key Takeaways</h2>
 
-      <p class="section-kicker">Sectie 7 · Conclusies</p>
-      <h2 id="titel-takeaways">Key Takeaways</h2>
+        <div class="takeaways-grid">
+          <article class="takeaway-card">
+            <span class="takeaway-index">TAKEAWAY 01</span>
+            <h3>Energie en AI zijn één systeem</h3>
+            <p>
+              Wie alleen in AI investeert en energie vergeet, bouwt op het net van een ander.
+            </p>
+          </article>
 
-      <div class="takeaways-grid">
-        <article class="takeaway-pin">
-          <span class="takeaway-num">1 · Energie en AI zijn één systeem</span>
-          <p>
-            Wie alleen in AI investeert en energie vergeet, bouwt op het net van een ander.
-          </p>
-        </article>
+          <article class="takeaway-card">
+            <span class="takeaway-index">TAKEAWAY 02</span>
+            <h3>Dematerialisatie is een keuze, geen bedreiging</h3>
+            <p>
+              Het tuincentrum kan de belofte zelf verkopen — of het platform doet het.
+            </p>
+          </article>
 
-        <article class="takeaway-pin">
-          <span class="takeaway-num">2 · Dematerialisatie is een keuze, geen bedreiging</span>
-          <p>
-            Het tuincentrum kan de belofte zelf verkopen — of het platform doet het.
-          </p>
-        </article>
+          <article class="takeaway-card">
+            <span class="takeaway-index">TAKEAWAY 03</span>
+            <h3>Begin met no-regret moves</h3>
+            <p>
+              Meten, eigen opwek en opslag, één kleine dienstenpilot.
+            </p>
+          </article>
 
-        <article class="takeaway-pin">
-          <span class="takeaway-num">3 · Begin met no-regret moves</span>
-          <p>
-            Meten, eigen opwek en opslag, één kleine dienstenpilot.
-          </p>
-        </article>
+          <article class="takeaway-card">
+            <span class="takeaway-index">TAKEAWAY 04</span>
+            <h3>Regelgeving is een filter, geen rem</h3>
+            <p>
+              AI Act, Green Deal, EPBD-laadpaalplicht en het einde van de saldering belonen wie transparant en zelfvoorzienend werkt.
+            </p>
+          </article>
+        </div>
 
-        <article class="takeaway-pin">
-          <span class="takeaway-num">4 · Regelgeving is een filter, geen rem</span>
-          <p>
-            AI Act, Green Deal, EPBD-laadpaalplicht en het einde van de saldering belonen wie transparant en zelfvoorzienend werkt.
-          </p>
-        </article>
+        <footer class="editorial-footer">
+          <div>
+            <p class="footer-team-label">Verantwoording &amp; bijlagen</p>
+            <p class="footer-source">
+              Bronnen: de volledige bronnenlijst, de complete uitwerking en het Gemini Deep Research-rapport staan in het bijgevoegde document.
+            </p>
+          </div>
+          <div>
+            <p class="footer-team-label">Onderzoeksgroep · KV9 · Hogeschool van Amsterdam</p>
+            <p class="footer-names">
+              Stan van Rijnbach · Jennifer Bankersen · Sil Daniëls · Amarins de Witte · Charlotte van den Kerkhoff · Jippe
+            </p>
+          </div>
+        </footer>
       </div>
-
-      <footer class="scrap-footer">
-        <p class="footer-source">
-          Bronnen: de volledige bronnenlijst, de complete uitwerking en het Gemini Deep Research-rapport staan in het bijgevoegde document.
-        </p>
-        <p class="footer-names">
-          Stan van Rijnbach · Jennifer Bankersen · Sil Daniëls · Amarins de Witte · Charlotte van den Kerkhoff · Jippe
-        </p>
-      </footer>
     </section>
 
   </main>
 
   <!-- ========================================================================
-       INLINE JAVASCRIPT: NAVIGATIE, SCROLLSPY, VOORTGANGSBALK & MATRIX-FEEDBACK
+       INLINE JAVASCRIPT: MOBIEL MENU, SCROLLSPY, VOORTGANGSBALK & MATRIX-FEEDBACK
        ======================================================================== -->
   <script>
     (function () {
@@ -1745,14 +2186,13 @@
           var progressBar = document.getElementById('scrollProgress');
           var matrixLinks = document.querySelectorAll('.matrix-cell[data-jump]');
 
-          /* 1. Mobiel menu openen en sluiten */
+          /* 1. Mobiel menu openen/sluiten */
           if (navToggle && navLinks) {
             navToggle.addEventListener('click', function () {
               var isOpen = navLinks.classList.toggle('open');
               navToggle.setAttribute('aria-expanded', String(isOpen));
             });
 
-            /* Sluit het mobiele menu zodra een link wordt aangeklikt */
             navAnchors.forEach(function (link) {
               link.addEventListener('click', function () {
                 navLinks.classList.remove('open');
@@ -1760,7 +2200,6 @@
               });
             });
 
-            /* Sluit mobiel menu met Escape-toets */
             document.addEventListener('keydown', function (event) {
               if (event.key === 'Escape' && navLinks.classList.contains('open')) {
                 navLinks.classList.remove('open');
@@ -1769,7 +2208,7 @@
             });
           }
 
-          /* 2. Scrollspy: markeer de actieve sectie in de vaste navigatiebalk */
+          /* 2. Scrollspy: markeer de zichtbare sectie in de vaste navigatiebalk */
           function setActiveNav(sectionId) {
             navAnchors.forEach(function (anchor) {
               var matches = anchor.getAttribute('href') === '#' + sectionId;
@@ -1787,7 +2226,7 @@
                 });
               },
               {
-                rootMargin: '-30% 0px -55% 0px',
+                rootMargin: '-28% 0px -56% 0px',
                 threshold: 0.05
               }
             );
@@ -1810,7 +2249,7 @@
           window.addEventListener('resize', updateScrollProgress, { passive: true });
           updateScrollProgress();
 
-          /* 4. Subtiele visuele accentuering bij klikken vanuit de 2x2-matrix */
+          /* 4. Subtiele accentuering bij klikken vanuit de 2x2-matrix */
           matrixLinks.forEach(function (cell) {
             cell.addEventListener('click', function () {
               var targetSelector = cell.getAttribute('data-jump');
@@ -1818,13 +2257,11 @@
               if (!targetEl) return;
 
               targetEl.classList.remove('highlight-pulse');
-              /* Forceer reflow zodat de animatie bij elke klik opnieuw start */
               void targetEl.offsetWidth;
               targetEl.classList.add('highlight-pulse');
             });
           });
         } catch (err) {
-          /* Vang eventuele browserfouten veilig op zonder de pagina te onderbreken */
           if (window.console && console.error) {
             console.error('Initialisatiefout:', err);
           }
